@@ -774,6 +774,48 @@ a:hover {
   color: var(--color-text-muted);
 }
 
+.mdm-radio-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-sm);
+}
+
+@media (min-width: 640px) {
+  .mdm-radio-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.mdm-radio-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-subtle);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--transition-state), background-color var(--transition-state);
+}
+
+.mdm-radio-pill:hover {
+  border-color: var(--color-primary);
+}
+
+.mdm-radio-pill:has(.mdm-radio-input:checked) {
+  border-color: var(--color-primary);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.mdm-radio-input {
+  margin: 0;
+  cursor: pointer;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--color-border);

@@ -10,7 +10,7 @@ interface Props {
   canonicalPath: string;
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown>;
-  currentSection?: 'home' | 'writing' | 'guides' | 'about';
+  currentSection?: 'home' | 'writing' | 'guides' | 'tools' | 'about';
 }
 
 const {
@@ -128,6 +128,13 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
               aria-current={currentSection === 'guides' ? 'page' : undefined}
             >
               {t.nav.guides}
+            </a>
+            <a
+              class="nav-link"
+              href={routes.tools}
+              aria-current={currentSection === 'tools' ? 'page' : undefined}
+            >
+              {t.nav.tools}
             </a>
             <a
               class="nav-link"

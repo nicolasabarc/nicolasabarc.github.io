@@ -7,11 +7,12 @@ export const SITE = {
   github: 'https://github.com/nicolasabarc',
 } as const;
 
-export const ROUTES: Record<Lang, { home: string; writing: string; guides: string; about: string; rss: string }> = {
+export const ROUTES: Record<Lang, { home: string; writing: string; guides: string; tools: string; about: string; rss: string }> = {
   es: {
     home: '/es/',
     writing: '/es/escritos/',
     guides: '/es/guias/',
+    tools: '/es/herramientas/',
     about: '/es/sobre-mi/',
     rss: '/es/rss.xml',
   },
@@ -19,6 +20,7 @@ export const ROUTES: Record<Lang, { home: string; writing: string; guides: strin
     home: '/en/',
     writing: '/en/writing/',
     guides: '/en/guides/',
+    tools: '/en/tools/',
     about: '/en/about/',
     rss: '/en/rss.xml',
   },
@@ -47,6 +49,7 @@ export const UI = {
     nav: {
       writing: 'Escritos',
       guides: 'Guías',
+      tools: 'Herramientas',
       about: 'Sobre mí',
     },
     skipToContent: 'Ir al contenido principal',
@@ -101,6 +104,11 @@ export const UI = {
       lead: 'Documentos de referencia mantenidos en el tiempo sobre arquitectura de datos, MDM y Privacidad por Diseño.',
       empty: 'Las primeras guías prácticas se publicarán en la siguiente iteración editorial.',
     },
+    toolsPage: {
+      kicker: 'UTILIDADES CLIENT-SIDE · CERO RASTREO',
+      title: 'Herramientas técnicas',
+      lead: 'Diagnósticos y checklists interactivos ejecutados 100 % en tu navegador, con exportación directa a Markdown.',
+    },
     aboutPage: {
       kicker: 'PERFIL TÉCNICO',
       title: 'Sobre mí',
@@ -138,6 +146,7 @@ export const UI = {
     nav: {
       writing: 'Writing',
       guides: 'Guides',
+      tools: 'Tools',
       about: 'About',
     },
     skipToContent: 'Skip to main content',
@@ -191,6 +200,11 @@ export const UI = {
       title: 'Practical guides & references',
       lead: 'Living reference documents on data architecture, master data management, and Privacy by Design.',
       empty: 'The first evergreen guides will be published in the next editorial iteration.',
+    },
+    toolsPage: {
+      kicker: 'CLIENT-SIDE UTILITIES · ZERO TRACKING',
+      title: 'Technical tools',
+      lead: 'Interactive diagnostics and checklists running 100 % locally in your browser, with one-click Markdown export.',
     },
     aboutPage: {
       kicker: 'TECHNICAL PROFILE',

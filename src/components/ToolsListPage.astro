@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
+
+const tools =
+  lang === 'es'
+    ? [
+        {
+          badge: 'PRIVACIDAD · 12 CONTROLES',
+          title: 'Evaluador técnico de Privacidad por Diseño (Ley 21.719)',
+          description:
+            'Checklist interactivo de minimización, catálogo técnico, control de acceso y auditoría con exportación a Markdown. 100 % local en tu navegador.',
+          href: '/es/herramientas/checklist-ley-21719/',
+        },
+        {
+          badge: 'MDM · 8 CRITERIOS',
+          title: 'Evaluador rápido de madurez MDM (MVP vs. suite comercial)',
+          description:
+            'Diagnóstico de datos maestros para decidir si conviene construir un Golden Record sobre tu plataforma actual o evaluar una suite MDM corporativa.',
+          href: '/es/herramientas/diagnostico-madurez-mdm/',
+        },
+      ]
+    : [
+        {
+          badge: 'PRIVACY · 12 CONTROLS',
+          title: 'Privacy by Design technical readiness checklist (Law 21.719)',
+          description:
+            'Interactive checklist covering minimization, technical catalog, access controls, and auditability with Markdown export. 100 % local in your browser.',
+          href: '/en/tools/law-21719-privacy-checklist/',
+        },
+        {
+          badge: 'MDM · 8 CRITERIA',
+          title: 'MDM maturity & MVP vs. commercial suite diagnostic',
+          description:
+            'Master data assessment to decide whether to ship a Golden Record MVP on your existing data platform or evaluate an enterprise MDM suite.',
+          href: '/en/tools/mdm-maturity-diagnostic/',
+        },
+      ];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.toolsPage.title}
+  description={t.toolsPage.lead}
+  canonicalPath={routes.tools}
+  alternateUrl={altRoutes.tools}
+  currentSection="tools"
+>
+  <section class="section">
+    <div class="container-reading">
+      <p class="kicker">{t.toolsPage.kicker}</p>
+      <h1 class="display-lg">{t.toolsPage.title}</h1>
+      <p class="lead" style="margin-bottom: var(--space-2xl);">{t.toolsPage.lead}</p>
+
+      <div class="stack-md">
+        {tools.map((tool) => (
+          <a class="card card-link" href={tool.href}>
+            <div class="card-meta">
+              <span class="badge">{tool.badge}</span>
+            </div>
+            <h2 class="heading-md">{tool.title}</h2>
+            <p class="lead" style="font-size: 14px;">{tool.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
