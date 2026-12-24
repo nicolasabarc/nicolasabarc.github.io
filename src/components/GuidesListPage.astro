@@ -13,6 +13,22 @@ const t = UI[lang];
 const routes = ROUTES[lang];
 const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
 const guides = await getPublishedWriting(lang, 'guide');
+const toolCard =
+  lang === 'es'
+    ? {
+        badge: 'HERRAMIENTA INTERACTIVA',
+        title: 'Evaluador técnico de Privacidad por Diseño (Ley 21.719)',
+        description:
+          'Checklist interactivo de 12 controles de ingeniería de datos con cálculo de avance y exportación a Markdown. 100 % local en tu navegador.',
+        href: '/es/herramientas/checklist-ley-21719/',
+      }
+    : {
+        badge: 'INTERACTIVE TOOL',
+        title: 'Privacy by Design technical readiness checklist (Law 21.719)',
+        description:
+          'Interactive 12-control data engineering checklist with live readiness score and Markdown export. Runs 100 % locally in your browser.',
+        href: '/en/tools/law-21719-privacy-checklist/',
+      };
 ---
 
 <BaseLayout
@@ -29,15 +45,19 @@ const guides = await getPublishedWriting(lang, 'guide');
       <h1 class="display-lg">{t.guidesPage.title}</h1>
       <p class="lead" style="margin-bottom: var(--space-2xl);">{t.guidesPage.lead}</p>
 
-      {guides.length > 0 ? (
-        <div class="stack-md">
-          {guides.map((entry) => (
-            <ArticleCard entry={entry} lang={lang} />
-          ))}
-        </div>
-      ) : (
-        <div class="callout">{t.guidesPage.empty}</div>
-      )}
+      <div class="stack-md">
+        <a class="card card-link" href={toolCard.href}>
+          <div class="card-meta">
+            <span class="badge">{toolCard.badge}</span>
+          </div>
+          <h2 class="heading-md">{toolCard.title}</h2>
+          <p class="lead" style="font-size: 14px;">{toolCard.description}</p>
+        </a>
+
+        {guides.map((entry) => (
+          <ArticleCard entry={entry} lang={lang} />
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>

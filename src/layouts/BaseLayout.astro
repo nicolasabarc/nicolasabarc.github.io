@@ -49,6 +49,7 @@ const defaultPersonJsonLd = {
 };
 
 const schemaData = jsonLd ?? defaultPersonJsonLd;
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
 ---
 
 <!doctype html>
@@ -94,6 +95,13 @@ const schemaData = jsonLd ?? defaultPersonJsonLd;
     <meta name="twitter:description" content={pageDescription} />
 
     <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+    {cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      />
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main-content">{t.skipToContent}</a>
