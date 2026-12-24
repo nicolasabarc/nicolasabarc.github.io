@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><script>
+      try {
+        const stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = stored;
+        }
+      } catch {}
+    </script><title>Privacy by Design for Chile&#39;s Law 21.719: a data engineering guide · Nicolás Abarca</title><meta name="description" content="Applying attribute minimization, processing lineage, and least-privilege access controls across analytics platforms ahead of October 15, 2027."><meta name="author" content="Nicolás Abarca"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://nicolasabarc.github.io/en/writing/privacy-by-design-law-21719-technical-guide/"><link rel="alternate" hreflang="es" href="https://nicolasabarc.github.io/es/escritos/privacidad-por-diseno-ley-21719-guia-tecnica/"><link rel="alternate" hreflang="en" href="https://nicolasabarc.github.io/en/writing/privacy-by-design-law-21719-technical-guide/"><link rel="alternate" hreflang="x-default" href="https://nicolasabarc.github.io/es/escritos/privacidad-por-diseno-ley-21719-guia-tecnica/"><link rel="alternate" type="application/rss+xml" title="Nicolás Abarca — RSS (EN)" href="https://nicolasabarc.github.io/en/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Privacy by Design for Chile's Law 21.719: a data engineering guide · Nicolás Abarca"><meta property="og:description" content="Applying attribute minimization, processing lineage, and least-privilege access controls across analytics platforms ahead of October 15, 2027."><meta property="og:url" content="https://nicolasabarc.github.io/en/writing/privacy-by-design-law-21719-technical-guide/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="es_CL"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Privacy by Design for Chile's Law 21.719: a data engineering guide · Nicolás Abarca"><meta name="twitter:description" content="Applying attribute minimization, processing lineage, and least-privilege access controls across analytics platforms ahead of October 15, 2027."><script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Privacy by Design for Chile's Law 21.719: a data engineering guide","description":"Applying attribute minimization, processing lineage, and least-privilege access controls across analytics platforms ahead of October 15, 2027.","inLanguage":"en","datePublished":"2026-12-24T00:00:00.000Z","dateModified":"2026-12-24T00:00:00.000Z","url":"https://nicolasabarc.github.io/en/writing/privacy-by-design-law-21719-technical-guide/","author":{"@type":"Person","name":"Nicolás Abarca","url":"https://nicolasabarc.github.io"}}</script><link rel="stylesheet" href="/_astro/index.DCO1EJ6D.css"></head> <body> <a class="skip-link" href="#main-content">Skip to main content</a> <header class="site-header"> <div class="container header-inner"> <a class="brand-link" href="/en/"> <span class="brand-dot" aria-hidden="true"></span> <span>Nicolás Abarca</span> </a> <div class="header-right"> <nav class="main-nav" aria-label="Primary navigation"> <a class="nav-link" href="/en/writing/"> Writing </a> <a class="nav-link" href="/en/guides/" aria-current="page"> Guides </a> <a class="nav-link" href="/en/about/"> About </a> </nav> <div class="header-controls"> <a class="control-btn" href="/es/escritos/privacidad-por-diseno-ley-21719-guia-tecnica/" hreflang="es" aria-label="Cambiar a Español" title="Cambiar a Español"> ES </a> <button type="button" id="theme-toggle" class="control-btn" aria-label="Switch to dark mode / Switch to light mode"> <span class="theme-icon-moon" aria-hidden="true"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> </svg> <span class="sr-only">Switch to dark mode</span> </span> <span class="theme-icon-sun" aria-hidden="true"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2v2"></path> <path d="M12 20v2"></path> <path d="m4.93 4.93 1.41 1.41"></path> <path d="m17.66 17.66 1.41 1.41"></path> <path d="M2 12h2"></path> <path d="M20 12h2"></path> <path d="m6.34 17.66-1.41 1.41"></path> <path d="m19.07 4.93-1.41 1.41"></path> </svg> <span class="sr-only">Switch to light mode</span> </span> </button> </div> </div> </div> </header> <main id="main-content">  <article class="section"> <div class="container-reading"> <div style="margin-bottom: var(--space-xl); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);"> <a class="mono-meta" href="/en/writing/">← Back to writing</a> <a class="mono-meta" href="/es/escritos/privacidad-por-diseno-ley-21719-guia-tecnica/" hreflang="es"> Leer en Español </a> </div> <header style="margin-bottom: var(--space-2xl); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--color-border);"> <div class="card-meta"> <span class="badge">Privacy by Design</span> <span class="mono-meta"> Published:  <time datetime="2026-12-24T00:00:00.000Z">Dec 24, 2026</time> </span>  <span class="mono-meta">· 6 min read</span> </div> <h1 class="display-lg" style="margin-top: var(--space-md);">Privacy by Design for Chile&#39;s Law 21.719: a data engineering guide</h1> <p class="lead">Applying attribute minimization, processing lineage, and least-privilege access controls across analytics platforms ahead of October 15, 2027.</p> </header> <div class="prose"> <blockquote>
+<p><strong>Scope:</strong> this guide covers data engineering and governance practices only. It is not legal advice. Chile’s Personal Data Protection Law (Law 21.719) was deferred via Law 21.855 (published November 23, 2026) and enters into force on <strong>October 15, 2027</strong>.</p>
+</blockquote>
+<p>Most compliance failures in analytics do not originate in legal contracts—they start in pipelines that copy entire operational tables <em>“just in case”</em> someone needs them later.</p>
+<p>Trying to retroactively scrub dozens of published reports and downstream datasets costs far more than enforcing <strong>Privacy by Design</strong> at ingestion.</p>
+<h2 id="1-attribute-minimization-at-ingestion">1. Attribute minimization at ingestion</h2>
+<p>A common pattern in corporate datasets (such as HR or customer tables) is pulling over a hundred columns from the source system into the analytics layer when business metrics only require a small subset.</p>
+<p>Practical engineering rules:</p>
+<ul>
+<li><strong>Allowlist ingestion instead of <code>SELECT *</code>:</strong> declare explicitly which columns move into Silver and Gold layers.</li>
+<li><strong>Isolate direct identifiers:</strong> keep national IDs, emails, phone numbers, and street addresses in restricted tables, exposing surrogate keys to general-purpose semantic models.</li>
+<li><strong>Audit free-text columns:</strong> notes and comment fields routinely collect unstructured personal data and need explicit review before feeding BI or AI workflows.</li>
+</ul>
+<h2 id="2-keeping-a-living-technical-processing-record">2. Keeping a living technical processing record</h2>
+<p>A Record of Processing Activities (ROPA / RAT) stored in a static spreadsheet goes stale on the first schema change. To keep it accurate:</p>
+<table>
+<thead>
+<tr>
+<th>Technical dimension</th>
+<th>What to store in the data catalog</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source &#x26; purpose</strong></td>
+<td>Upstream system, exact table, and specific analytical purpose</td>
+</tr>
+<tr>
+<td><strong>Column classification</strong></td>
+<td>Tags for personal, sensitive, or directly identifying attributes</td>
+</tr>
+<tr>
+<td><strong>Retention rule</strong></td>
+<td>Storage window and automated purge or anonymization policy</td>
+</tr>
+<tr>
+<td><strong>Downstream consumers</strong></td>
+<td>Semantic models, dashboards, APIs, or agents reading the table</td>
+</tr>
+</tbody>
+</table>
+<p>Keeping these metadata tags inside the platform catalog (such as Unity Catalog or equivalent) lets teams answer audits directly from system state rather than email threads.</p>
+<h2 id="3-least-privilege-access-in-three-layers">3. Least-privilege access in three layers</h2>
+<p>Access to personal attributes in analytics environments works best when enforced consistently:</p>
+<ol>
+<li><strong>Federated authentication (SSO):</strong> no shared local accounts and no hardcoded credentials in scripts.</li>
+<li><strong>Role- and domain-based groups:</strong> permissions granted to functional groups rather than permanent ad-hoc grants to individuals.</li>
+<li><strong>Row- and column-level security (RLS / CLS):</strong> in multi-country or multi-unit semantic models, enforce visibility rules on a single governed model instead of cloning unmanaged copies.</li>
+</ol>
+<h2 id="4-minimum-technical-checklist-before-october-2027">4. Minimum technical checklist before October 2027</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Inventory of analytical datasets containing personal or identifiable records.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Removal of unnecessary columns in Silver and Gold layers (true minimization).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Confidentiality labels and named data owners per domain.</li>
+<li class="task-list-item"><input type="checkbox" disabled> SSO access control, group-based permissions, and query audit logs.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Tested procedure to handle access, rectification, or deletion requests without breaking historical referential integrity.</li>
+</ul>
+<p>The pragmatic starting point is not rewriting the entire platform at once—it is picking the single dataset with the highest personal-data exposure, applying minimization and access controls end-to-end, and turning that implementation into the standard template for every domain that follows.</p> </div> </div> </article>  </main> <footer class="site-footer"> <div class="container footer-inner"> <span>© 2026 Nicolás Abarca · Statically generated with Privacy by Design. Zero tracking cookies.</span> <div class="footer-links"> <a href="https://www.linkedin.com/in/nicolasabarc/" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a href="https://github.com/nicolasabarc" target="_blank" rel="noopener noreferrer">GitHub</a> <a href="/en/rss.xml">RSS (EN)</a> </div> </div> </footer> <script type="module">const o=document.querySelector('meta[name="color-scheme"]'),n=document.getElementById("theme-toggle"),a=window.matchMedia("(prefers-color-scheme: dark)"),r=()=>a.matches?"dark":"light",s=()=>{try{const e=localStorage.getItem("color-scheme");return e==="light"||e==="dark"?e:null}catch{return null}},c=e=>{o&&(o.content=e??"light dark")};n?.addEventListener("click",()=>{const t=(s()??r())==="dark"?"light":"dark",l=r();if(t===l){try{localStorage.removeItem("color-scheme")}catch{}c(null)}else{try{localStorage.setItem("color-scheme",t)}catch{}c(t)}});window.addEventListener("storage",e=>{if(e.key==="color-scheme"){const t=e.newValue==="light"||e.newValue==="dark"?e.newValue:null;c(t)}});</script> </body> </html>

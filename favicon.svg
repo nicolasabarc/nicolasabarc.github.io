@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="NA">
+  <rect width="64" height="64" rx="14" fill="#0B0F17" />
+  <text x="14" y="42" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" letter-spacing="0.04em">NA</text>
+  <circle cx="51" cy="18" r="4.5" fill="#3B82F6" />
+</svg>
