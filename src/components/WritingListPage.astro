@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from './ArticleCard.astro';
+import { ROUTES, UI, type Lang } from '../i18n/ui';
+import { getPublishedWriting } from '../lib/writing';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
+const entries = await getPublishedWriting(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.writingPage.title}
+  description={t.writingPage.lead}
+  canonicalPath={routes.writing}
+  alternateUrl={altRoutes.writing}
+  currentSection="writing"
+>
+  <section class="section">
+    <div class="container-reading">
+      <p class="kicker">{t.writingPage.kicker}</p>
+      <h1 class="display-lg">{t.writingPage.title}</h1>
+      <p class="lead" style="margin-bottom: var(--space-2xl);">{t.writingPage.lead}</p>
+
+      {entries.length > 0 ? (
+        <div class="stack-md">
+          {entries.map((entry) => (
+            <ArticleCard entry={entry} lang={lang} />
+          ))}
+        </div>
+      ) : (
+        <div class="callout">{t.latest.empty}</div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

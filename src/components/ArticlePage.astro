@@ -1,0 +1,81 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CATEGORIES, ROUTES, SITE, UI, formatDate, type Lang } from '../i18n/ui';
+import { getEntryUrl, getTranslationUrl, type WritingEntry } from '../lib/writing';
+
+interface Props {
+  entry: WritingEntry;
+  lang: Lang;
+}
+
+const { entry, lang } = Astro.props;
+const { Content } = await render(entry);
+const t = UI[lang];
+const routes = ROUTES[lang];
+const canonicalPath = getEntryUrl(entry);
+const alternateUrl = await getTranslationUrl(entry);
+const categoryLabel = CATEGORIES[lang][entry.data.category];
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: entry.data.title,
+  description: entry.data.description,
+  inLanguage: lang,
+  datePublished: entry.data.pubDate.toISOString(),
+  dateModified: (entry.data.updatedDate ?? entry.data.pubDate).toISOString(),
+  url: new URL(canonicalPath, SITE.url).toString(),
+  author: {
+    '@type': 'Person',
+    name: SITE.author,
+    url: SITE.url,
+  },
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.description}
+  canonicalPath={canonicalPath}
+  alternateUrl={alternateUrl}
+  type="article"
+  jsonLd={articleJsonLd}
+  currentSection={entry.data.kind === 'guide' ? 'guides' : 'writing'}
+>
+  <article class="section">
+    <div class="container-reading">
+      <div style="margin-bottom: var(--space-xl); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-md);">
+        <a class="mono-meta" href={routes.writing}>← {t.article.backToWriting}</a>
+        <a class="mono-meta" href={alternateUrl} hreflang={lang === 'es' ? 'en' : 'es'}>
+          {t.article.readInOtherLang}
+        </a>
+      </div>
+
+      <header style="margin-bottom: var(--space-2xl); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--color-border);">
+        <div class="card-meta">
+          <span class="badge">{categoryLabel}</span>
+          <span class="mono-meta">
+            {t.article.published}:{' '}
+            <time datetime={entry.data.pubDate.toISOString()}>{formatDate(entry.data.pubDate, lang)}</time>
+          </span>
+          {entry.data.updatedDate && (
+            <span class="mono-meta">
+              · {t.article.updated}:{' '}
+              <time datetime={entry.data.updatedDate.toISOString()}>{formatDate(entry.data.updatedDate, lang)}</time>
+            </span>
+          )}
+          <span class="mono-meta">· {entry.data.readingMinutes} {t.latest.minRead}</span>
+        </div>
+
+        <h1 class="display-lg" style="margin-top: var(--space-md);">{entry.data.title}</h1>
+        <p class="lead">{entry.data.description}</p>
+      </header>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

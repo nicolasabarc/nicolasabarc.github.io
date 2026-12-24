@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleCard from './ArticleCard.astro';
+import { ROUTES, UI, type Lang } from '../i18n/ui';
+import { getPublishedWriting } from '../lib/writing';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
+const latest = (await getPublishedWriting(lang)).slice(0, 4);
+---
+
+<BaseLayout lang={lang} canonicalPath={routes.home} alternateUrl={altRoutes.home} currentSection="home">
+  <section class="section-hero">
+    <div class="container">
+      <p class="kicker">{t.hero.kicker}</p>
+      <h1 class="display-lg" style="max-width: 24ch;">{t.hero.title}</h1>
+      <p class="lead">{t.hero.lead}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={routes.writing}>{t.hero.ctaPrimary}</a>
+        <a class="btn btn-secondary" href={routes.about}>{t.hero.ctaSecondary}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <p class="kicker">{t.pillars.kicker}</p>
+      <h2 class="heading-lg" style="margin-bottom: var(--space-xl);">{t.pillars.title}</h2>
+      <div class="grid-3">
+        {t.pillars.items.map((item) => (
+          <article class="card">
+            <span class="badge" style="margin-bottom: var(--space-md);">{item.tag}</span>
+            <h3 class="heading-md">{item.title}</h3>
+            <p class="lead" style="font-size: 14px;">{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-bordered">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">{t.latest.kicker}</p>
+          <h2 class="heading-lg" style="margin-bottom: 0;">{t.latest.title}</h2>
+        </div>
+        <a class="mono-meta" href={routes.writing}>{t.latest.viewAll} →</a>
+      </div>
+
+      {latest.length > 0 ? (
+        <div class="stack-md">
+          {latest.map((entry) => (
+            <ArticleCard entry={entry} lang={lang} />
+          ))}
+        </div>
+      ) : (
+        <div class="callout">{t.latest.empty}</div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

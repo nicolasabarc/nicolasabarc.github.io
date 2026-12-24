@@ -1,0 +1,237 @@
+---
+import '../styles/main.css';
+import { ROUTES, SITE, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  alternateUrl: string;
+  canonicalPath: string;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+  currentSection?: 'home' | 'writing' | 'guides' | 'about';
+}
+
+const {
+  lang,
+  title,
+  description,
+  alternateUrl,
+  canonicalPath,
+  type = 'website',
+  jsonLd,
+  currentSection = 'home',
+} = Astro.props;
+
+const t = UI[lang];
+const routes = ROUTES[lang];
+const otherLang: Lang = lang === 'es' ? 'en' : 'es';
+
+const pageTitle = title ? `${title} · ${SITE.author}` : t.siteTitle;
+const pageDescription = description ?? t.siteDescription;
+
+const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
+const alternateAbsUrl = new URL(alternateUrl, SITE.url).toString();
+const esUrl = lang === 'es' ? canonicalUrl : alternateAbsUrl;
+const enUrl = lang === 'en' ? canonicalUrl : alternateAbsUrl;
+
+const defaultPersonJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.author,
+  url: SITE.url,
+  sameAs: [SITE.linkedin, SITE.github],
+  jobTitle:
+    lang === 'es'
+      ? 'Arquitectura de Datos, Master Data Management (MDM) y Gobierno para IA'
+      : 'Data Architecture, Master Data Management (MDM) & AI Governance',
+};
+
+const schemaData = jsonLd ?? defaultPersonJsonLd;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem('color-scheme');
+        if (stored === 'light' || stored === 'dark') {
+          const meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = stored;
+        }
+      } catch {}
+    </script>
+
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={SITE.author} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.author} — RSS (${lang.toUpperCase()})`}
+      href={new URL(routes.rss, SITE.url).toString()}
+    />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CL' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_CL'} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaData)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{t.skipToContent}</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href={routes.home}>
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>{SITE.author}</span>
+        </a>
+
+        <div class="header-right">
+          <nav class="main-nav" aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'}>
+            <a
+              class="nav-link"
+              href={routes.writing}
+              aria-current={currentSection === 'writing' ? 'page' : undefined}
+            >
+              {t.nav.writing}
+            </a>
+            <a
+              class="nav-link"
+              href={routes.guides}
+              aria-current={currentSection === 'guides' ? 'page' : undefined}
+            >
+              {t.nav.guides}
+            </a>
+            <a
+              class="nav-link"
+              href={routes.about}
+              aria-current={currentSection === 'about' ? 'page' : undefined}
+            >
+              {t.nav.about}
+            </a>
+          </nav>
+
+          <div class="header-controls">
+            <a
+              class="control-btn"
+              href={alternateUrl}
+              hreflang={otherLang}
+              aria-label={t.switchLangLabel}
+              title={t.switchLangLabel}
+            >
+              {t.switchLangShort}
+            </a>
+
+            <button
+              type="button"
+              id="theme-toggle"
+              class="control-btn"
+              aria-label={`${t.themeToDark} / ${t.themeToLight}`}
+            >
+              <span class="theme-icon-moon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                <span class="sr-only">{t.themeToDark}</span>
+              </span>
+              <span class="theme-icon-sun" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2" />
+                  <path d="M12 20v2" />
+                  <path d="m4.93 4.93 1.41 1.41" />
+                  <path d="m17.66 17.66 1.41 1.41" />
+                  <path d="M2 12h2" />
+                  <path d="M20 12h2" />
+                  <path d="m6.34 17.66-1.41 1.41" />
+                  <path d="m19.07 4.93-1.41 1.41" />
+                </svg>
+                <span class="sr-only">{t.themeToLight}</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {new Date().getUTCFullYear()} {SITE.author} · {t.footer.note}</span>
+        <div class="footer-links">
+          <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={routes.rss}>{t.footer.rss}</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+      const toggle = document.getElementById('theme-toggle');
+      const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+      const getSystemScheme = () => (media.matches ? 'dark' : 'light');
+
+      const getStoredScheme = () => {
+        try {
+          const v = localStorage.getItem('color-scheme');
+          return v === 'light' || v === 'dark' ? v : null;
+        } catch {
+          return null;
+        }
+      };
+
+      const applyScheme = (scheme: 'light' | 'dark' | null) => {
+        if (meta) meta.content = scheme ?? 'light dark';
+      };
+
+      toggle?.addEventListener('click', () => {
+        const current = getStoredScheme() ?? getSystemScheme();
+        const target: 'light' | 'dark' = current === 'dark' ? 'light' : 'dark';
+        const system = getSystemScheme();
+
+        if (target === system) {
+          try {
+            localStorage.removeItem('color-scheme');
+          } catch {}
+          applyScheme(null);
+        } else {
+          try {
+            localStorage.setItem('color-scheme', target);
+          } catch {}
+          applyScheme(target);
+        }
+      });
+
+      window.addEventListener('storage', (event) => {
+        if (event.key === 'color-scheme') {
+          const next = event.newValue === 'light' || event.newValue === 'dark' ? event.newValue : null;
+          applyScheme(next);
+        }
+      });
+    </script>
+  </body>
+</html>

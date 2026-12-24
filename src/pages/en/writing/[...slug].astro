@@ -1,0 +1,20 @@
+---
+import ArticlePage from '../../../components/ArticlePage.astro';
+import { getEntrySlug, getPublishedWriting, type WritingEntry } from '../../../lib/writing';
+
+export async function getStaticPaths() {
+  const entries = await getPublishedWriting('en');
+  return entries.map((entry) => ({
+    params: { slug: getEntrySlug(entry) },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: WritingEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<ArticlePage entry={entry} lang="en" />
