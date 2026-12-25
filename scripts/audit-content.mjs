@@ -2,16 +2,15 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT = process.cwd();
-const TARGETS = ['src/content/writing', 'src/i18n/ui.ts', 'src/components'];
+const TARGETS = ['src/i18n/ui.ts', 'src/components', 'src/layouts', 'src/pages'];
 
 const BANNED_PATTERNS = [
-  // Stealth & personal data
-  { name: 'stealth:company', regex: /\bdatasapiens\b/i },
+  // Personal data protection (never expose personal phone, Gmail, or address)
   { name: 'privacy:phone', regex: /8505/ },
   { name: 'privacy:gmail', regex: /nicolasabarc@gmail/i },
   { name: 'privacy:commune', regex: /ñuñoa/i },
 
-  // English AI clichés (from guia-estilo-comunicacional.md)
+  // English AI clichés
   { name: 'slop:en-cliche', regex: /\b(delve|pivotal|landscape|leverage|seamless|robust|game-changer|testament|tapestry)\b/i },
   { name: 'slop:en-phrase', regex: /(it's important to note|in conclusion|i hope this helps|rarely a lack of)/i },
 
@@ -44,15 +43,6 @@ for (const file of files) {
       failures.push(`${rel}: matched [${rule.name}] -> "${match[0]}"`);
     }
   }
-
-  if (rel.endsWith('.md')) {
-    // Strip frontmatter and code blocks before counting em-dashes
-    const body = text.replace(/^---[\s\S]*?---/, '').replace(/```[\s\S]*?```/g, '');
-    const emDashes = (body.match(/—/g) || []).length;
-    if (emDashes > 3) {
-      failures.push(`${rel}: excessive em-dashes (${emDashes} > 3)`);
-    }
-  }
 }
 
 if (failures.length > 0) {
@@ -60,4 +50,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`Content audit PASSED (${files.length} files checked, 0 slop/stealth issues).`);
+console.log(`Content audit PASSED (${files.length} files checked, 0 slop/privacy issues).`);

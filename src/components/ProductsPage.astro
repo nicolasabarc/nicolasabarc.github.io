@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, SITE, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.productsPage.title}
+  description={t.productsPage.lead}
+  canonicalPath={routes.products}
+  alternateUrl={altRoutes.products}
+  currentSection="products"
+>
+  <section class="section">
+    <div class="container">
+      <p class="kicker">{t.productsPage.kicker}</p>
+      <h1 class="display-lg">{t.productsPage.title}</h1>
+      <p class="lead" style="margin-bottom: var(--space-2xl);">{t.productsPage.lead}</p>
+
+      <div class="stack-md">
+        <article class="card product-card-dakra">
+          <div class="card-meta">
+            <span class="product-dot product-dot-dakra" aria-hidden="true"></span>
+            <span class="badge badge-live">{t.productsSection.dakra.status}</span>
+            <span class="mono-meta">dakra.app</span>
+          </div>
+
+          <h2 class="heading-lg">{t.productsPage.dakraDetailTitle}</h2>
+          <p class="lead" style="margin-bottom: var(--space-lg);">{t.productsSection.dakra.summary}</p>
+
+          <div class="prose">
+            <ul>
+              {t.productsPage.dakraHighlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="tag-row">
+            {t.productsSection.dakra.tags.map((tag) => (
+              <span class="tech-tag">{tag}</span>
+            ))}
+          </div>
+
+          <div class="actions" style="margin-top: var(--space-xl);">
+            <a class="btn btn-primary" href={SITE.dakraUrl} target="_blank" rel="noopener noreferrer">
+              {t.productsSection.dakra.cta}
+            </a>
+            <a class="btn btn-secondary" href={routes.contact}>
+              {t.nav.contact}
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span class="badge badge-beta">{t.productsSection.lab.status}</span>
+          </div>
+          <h2 class="heading-md">{t.productsSection.lab.name}</h2>
+          <p class="lead" style="font-size: 14px;">{t.productsSection.lab.summary}</p>
+        </article>
+
+        <div class="callout">{t.productsPage.dakraNote}</div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

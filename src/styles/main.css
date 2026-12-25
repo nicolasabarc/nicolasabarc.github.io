@@ -51,6 +51,9 @@
   --ds-warning-soft-light: #FFFBEB;
   --ds-warning-soft-dark: rgba(245, 158, 11, 0.14);
 
+  /* Portfolio product accents */
+  --ds-portfolio-dakra: #2ED3A6;
+
   /* Resolved semantic tokens (light default + dark fallback) */
   --color-primary: var(--ds-primary-light);
   --color-primary-hover: var(--ds-primary-hover);
@@ -293,28 +296,41 @@ a:hover {
   min-height: 64px;
 }
 
-.brand-link {
+.brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 10px;
   color: var(--color-text);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
   text-decoration: none;
-}
-
-.brand-link:hover {
-  text-decoration: none;
-  color: var(--color-accent-text);
-}
-
-.brand-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-full);
-  background-color: var(--color-primary);
   flex-shrink: 0;
+}
+
+.brand-lockup:hover {
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.brand-mark {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+@media (min-width: 768px) {
+  .brand-wordmark {
+    font-size: 17px;
+    letter-spacing: 0.16em;
+  }
 }
 
 .header-right {
@@ -574,6 +590,97 @@ a:hover {
   text-transform: uppercase;
   background-color: var(--color-accent-soft);
   color: var(--color-accent-text);
+}
+
+.badge-live {
+  background-color: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.badge-beta {
+  background-color: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.product-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.product-dot-dakra {
+  background-color: var(--ds-portfolio-dakra);
+}
+
+.product-card-dakra {
+  border-color: color-mix(in srgb, var(--ds-portfolio-dakra) 38%, var(--color-border));
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-subtle);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.form-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.field-input,
+.field-select,
+.field-textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-container);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  transition: border-color var(--transition-state);
+}
+
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  outline: none;
+  border-color: var(--ds-primary-dark);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-primary-dark) 20%, transparent);
+}
+
+.field-textarea {
+  min-height: 120px;
+  resize: vertical;
 }
 
 .callout {

@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, SITE, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
+const updated = lang === 'es' ? SITE.lastLegalUpdateEs : SITE.lastLegalUpdateEn;
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.termsPage.title}
+  description={t.termsPage.summary}
+  canonicalPath={routes.terms}
+  alternateUrl={altRoutes.terms}
+  currentSection="terms"
+>
+  <section class="section">
+    <div class="container-reading">
+      <p class="kicker">{t.termsPage.kicker}</p>
+      <h1 class="display-lg">{t.termsPage.title}</h1>
+      <p class="mono-meta" style="margin-bottom: var(--space-xl);">
+        {t.termsPage.updatedLabel}: {updated}
+      </p>
+
+      <div class="callout" style="margin-bottom: var(--space-2xl);">
+        {t.termsPage.summary}
+      </div>
+
+      <div class="prose">
+        {lang === 'es' ? (
+          <>
+            <h2>1. Objeto del sitio</h2>
+            <p>
+              Este sitio web presenta los productos propios, servicios técnicos B2B y principios operativos de <strong>Datasapiens SpA</strong>. Su contenido tiene carácter informativo y comercial y no constituye oferta vinculante ni asesoría legal.
+            </p>
+
+            <h2>2. Productos y servicios específicos</h2>
+            <p>
+              El uso de aplicaciones editadas por Datasapiens SpA (como Dakra) se rige por sus propios Términos de Servicio y Políticas de Privacidad publicados dentro de cada producto. Los servicios de consultoría e ingeniería B2B se acuerdan mediante propuestas y contratos individuales.
+            </p>
+
+            <h2>3. Propiedad intelectual</h2>
+            <p>
+              Las marcas, textos, diseños, logotipos e interfaces publicados en este sitio pertenecen a Datasapiens SpA o se utilizan con autorización correspondiente.
+            </p>
+
+            <h2>4. Ley aplicable</h2>
+            <p>
+              Estos términos se rigen por las leyes de la República de Chile. Para consultas formales, utiliza la página de <a href={routes.contact}>Contacto</a>.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>1. Purpose of this website</h2>
+            <p>
+              This website presents the software products, B2B technical services, and engineering principles of <strong>Datasapiens SpA</strong>. Content is provided for informational and commercial purposes and does not constitute a binding offer or legal advice.
+            </p>
+
+            <h2>2. Specific products and B2B services</h2>
+            <p>
+              Use of software published by Datasapiens SpA (such as Dakra) is governed by each product's dedicated Terms of Service and Privacy Policy. B2B engineering and advisory services are governed by individual written agreements.
+            </p>
+
+            <h2>3. Intellectual property</h2>
+            <p>
+              Trademarks, copy, logos, and interface designs published on this site belong to Datasapiens SpA or are used under applicable authorization.
+            </p>
+
+            <h2>4. Governing law</h2>
+            <p>
+              These terms are governed by the laws of the Republic of Chile. For formal inquiries, please use the <a href={routes.contact}>Contact</a> page.
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

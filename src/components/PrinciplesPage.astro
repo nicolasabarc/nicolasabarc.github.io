@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.principlesPage.title}
+  description={t.principlesPage.lead}
+  canonicalPath={routes.principles}
+  alternateUrl={altRoutes.principles}
+  currentSection="principles"
+>
+  <section class="section">
+    <div class="container-reading">
+      <p class="kicker">{t.principlesPage.kicker}</p>
+      <h1 class="display-lg">{t.principlesPage.title}</h1>
+      <p class="lead" style="margin-bottom: var(--space-2xl);">{t.principlesPage.lead}</p>
+
+      <div class="prose">
+        {t.principlesPage.sections.map((sec) => (
+          <>
+            <h2>{sec.title}</h2>
+            <p>{sec.body}</p>
+          </>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

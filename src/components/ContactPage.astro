@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
+const f = t.contactPage.form;
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.contactPage.title}
+  description={t.contactPage.lead}
+  canonicalPath={routes.contact}
+  alternateUrl={altRoutes.contact}
+  currentSection="contact"
+>
+  <section class="section">
+    <div class="container-reading">
+      <p class="kicker">{t.contactPage.kicker}</p>
+      <h1 class="display-lg">{t.contactPage.title}</h1>
+      <p class="lead" style="margin-bottom: var(--space-2xl);">{t.contactPage.lead}</p>
+
+      <div class="card" style="margin-bottom: var(--space-xl);">
+        <form id="contact-form" class="form-grid" data-copied-msg={f.copiedMsg}>
+          <div class="field">
+            <label class="field-label" for="topic">{f.topicLabel}</label>
+            <select id="topic" name="topic" class="field-select">
+              {f.topics.map((opt) => (
+                <option value={opt.label}>{opt.label}</option>
+              ))}
+            </select>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="field-label" for="name">{f.nameLabel}</label>
+              <input id="name" name="name" type="text" required class="field-input" placeholder={f.namePlaceholder} />
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="org">{f.orgLabel}</label>
+              <input id="org" name="org" type="text" class="field-input" placeholder={f.orgPlaceholder} />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="email">{f.emailLabel}</label>
+            <input id="email" name="email" type="email" required class="field-input" placeholder={f.emailPlaceholder} />
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="message">{f.messageLabel}</label>
+            <textarea id="message" name="message" required class="field-textarea" placeholder={f.messagePlaceholder}></textarea>
+          </div>
+
+          <div class="actions" style="margin-top: var(--space-sm);">
+            <button type="submit" class="btn btn-primary">{f.submitBtn}</button>
+            <button type="button" id="copy-summary" class="btn btn-secondary" hidden>{f.copyBtn}</button>
+          </div>
+
+          <div id="summary-box" class="callout" hidden aria-live="polite">
+            <pre id="summary-output" style="margin: 0; white-space: pre-wrap; font-family: var(--font-mono); font-size: 13px;"></pre>
+            <p id="copy-feedback" class="mono-meta" style="margin: var(--space-sm) 0 0; color: var(--color-success);" hidden></p>
+          </div>
+        </form>
+      </div>
+
+      <div class="callout">{f.channelNote}</div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const summaryBox = document.getElementById('summary-box');
+    const summaryOutput = document.getElementById('summary-output');
+    const copyBtn = document.getElementById('copy-summary');
+    const copyFeedback = document.getElementById('copy-feedback');
+
+    let latestText = '';
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const topic = String(data.get('topic') ?? '').trim();
+      const name = String(data.get('name') ?? '').trim();
+      const org = String(data.get('org') ?? '').trim();
+      const email = String(data.get('email') ?? '').trim();
+      const message = String(data.get('message') ?? '').trim();
+
+      latestText = [
+        `DATASAPIENS — ${topic}`,
+        `Nombre / Name: ${name}`,
+        org ? `Organización / Org: ${org}` : null,
+        `Email: ${email}`,
+        '',
+        message,
+      ]
+        .filter((line) => line !== null)
+        .join('\n');
+
+      if (summaryOutput) summaryOutput.textContent = latestText;
+      if (summaryBox) summaryBox.hidden = false;
+      if (copyBtn) copyBtn.hidden = false;
+      if (copyFeedback) copyFeedback.hidden = true;
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      if (!latestText) return;
+      try {
+        await navigator.clipboard.writeText(latestText);
+        if (copyFeedback) {
+          copyFeedback.textContent = form?.dataset.copiedMsg ?? '';
+          copyFeedback.hidden = false;
+        }
+      } catch {}
+    });
+  </script>
+</BaseLayout>

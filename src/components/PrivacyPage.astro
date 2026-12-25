@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, SITE, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
+const updated = lang === 'es' ? SITE.lastLegalUpdateEs : SITE.lastLegalUpdateEn;
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.privacyPage.title}
+  description={t.privacyPage.summary}
+  canonicalPath={routes.privacy}
+  alternateUrl={altRoutes.privacy}
+  currentSection="privacy"
+>
+  <section class="section">
+    <div class="container-reading">
+      <p class="kicker">{t.privacyPage.kicker}</p>
+      <h1 class="display-lg">{t.privacyPage.title}</h1>
+      <p class="mono-meta" style="margin-bottom: var(--space-xl);">
+        {t.privacyPage.updatedLabel}: {updated}
+      </p>
+
+      <div class="callout" style="margin-bottom: var(--space-2xl);">
+        {t.privacyPage.summary}
+      </div>
+
+      <div class="prose">
+        {lang === 'es' ? (
+          <>
+            <h2>1. Responsable del tratamiento</h2>
+            <p>
+              Este sitio institucional es operado por <strong>Datasapiens SpA</strong> (Chile). Para aplicaciones específicas del portafolio —como Dakra en <code>dakra.app</code>— rige además su política de privacidad dedicada.
+            </p>
+
+            <h2>2. Datos recolectados en este sitio</h2>
+            <ul>
+              <li><strong>Sin cookies publicitarias ni rastreadores de terceros:</strong> no instalamos cookies de seguimiento, píxeles de redes sociales ni perfiles comerciales.</li>
+              <li><strong>Analítica agregada sin cookies:</strong> utilizamos Cloudflare Web Analytics para medir visitas agregadas (páginas vistas y rendimiento) sin almacenar identificadores personales ni cookies en tu navegador.</li>
+              <li><strong>Preferencia de apariencia:</strong> si cambias manualmente el modo claro u oscuro, la preferencia se guarda únicamente en el <code>localStorage</code> de tu navegador.</li>
+            </ul>
+
+            <h2>3. Enfoque frente a la normativa chilena</h2>
+            <p>
+              Datasapiens SpA diseña sus sitios y productos bajo principios de minimización y Privacidad por Diseño, alineados con la Ley 19.628 y las exigencias de la Ley 21.719 (cuya vigencia fue fijada para el 15 de octubre de 2027 mediante la Ley 21.855).
+            </p>
+
+            <h2>4. Derechos y contacto de privacidad</h2>
+            <p>
+              Si necesitas ejercer derechos de acceso, rectificación, supresión u oposición respecto de cualquier interacción con Datasapiens SpA, utiliza la sección de <a href={routes.contact}>Contacto</a> seleccionando el motivo de privacidad.
+            </p>
+          </>
+        ) : (
+          <>
+            <h2>1. Data controller</h2>
+            <p>
+              This institutional website is operated by <strong>Datasapiens SpA</strong> (Chile). Individual studio products—such as Dakra at <code>dakra.app</code>—are also governed by their dedicated product privacy policies.
+            </p>
+
+            <h2>2. Data collected on this website</h2>
+            <ul>
+              <li><strong>Zero advertising or third-party tracking cookies:</strong> we do not set tracking cookies, ad pixels, or behavioral profiles.</li>
+              <li><strong>Cookie-free aggregate analytics:</strong> we use Cloudflare Web Analytics to measure aggregate page views and performance without storing personal identifiers or cookies in your browser.</li>
+              <li><strong>Theme preference:</strong> if you override the light/dark scheme, that preference stays strictly inside your browser's <code>localStorage</code>.</li>
+            </ul>
+
+            <h2>3. Alignment with Chilean data protection law</h2>
+            <p>
+              Datasapiens SpA builds its sites and products around data minimization and Privacy by Design, aligned with Chile's Law 19.628 and Law 21.719 (effective October 15, 2027 under Law 21.855).
+            </p>
+
+            <h2>4. Data subject rights & privacy contact</h2>
+            <p>
+              To exercise access, rectification, deletion, or objection rights regarding any interaction with Datasapiens SpA, use the <a href={routes.contact}>Contact</a> page and select the privacy topic.
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

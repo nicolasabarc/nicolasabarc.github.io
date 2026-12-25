@@ -1,8 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ArticleCard from './ArticleCard.astro';
-import { ROUTES, UI, type Lang } from '../i18n/ui';
-import { getPublishedWriting } from '../lib/writing';
+import { ROUTES, SITE, UI, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -12,38 +10,6 @@ const { lang } = Astro.props;
 const t = UI[lang];
 const routes = ROUTES[lang];
 const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
-const latest = (await getPublishedWriting(lang)).slice(0, 4);
-
-const tools =
-  lang === 'es'
-    ? [
-        {
-          badge: 'PRIVACIDAD · 12 CONTROLES',
-          title: 'Checklist técnico de Privacidad por Diseño (Ley 21.719)',
-          description: 'Revisión de minimización, catálogo RAT, acceso y auditoría con exportación a Markdown.',
-          href: '/es/herramientas/checklist-ley-21719/',
-        },
-        {
-          badge: 'MDM · 8 CRITERIOS',
-          title: 'Diagnóstico de madurez MDM (MVP vs. suite comercial)',
-          description: 'Puntaje rápido para decidir si partir con un Golden Record en tu plataforma actual.',
-          href: '/es/herramientas/diagnostico-madurez-mdm/',
-        },
-      ]
-    : [
-        {
-          badge: 'PRIVACY · 12 CONTROLS',
-          title: 'Privacy by Design technical checklist (Law 21.719)',
-          description: 'Review minimization, catalog lineage, access controls, and audit logs with Markdown export.',
-          href: '/en/tools/law-21719-privacy-checklist/',
-        },
-        {
-          badge: 'MDM · 8 CRITERIA',
-          title: 'MDM maturity diagnostic (MVP vs. commercial suite)',
-          description: 'Quick score to decide whether to ship a Golden Record on your current data platform first.',
-          href: '/en/tools/mdm-maturity-diagnostic/',
-        },
-      ];
 ---
 
 <BaseLayout lang={lang} canonicalPath={routes.home} alternateUrl={altRoutes.home} currentSection="home">
@@ -53,8 +19,8 @@ const tools =
       <h1 class="display-lg" style="max-width: 24ch;">{t.hero.title}</h1>
       <p class="lead">{t.hero.lead}</p>
       <div class="actions">
-        <a class="btn btn-primary" href={routes.writing}>{t.hero.ctaPrimary}</a>
-        <a class="btn btn-secondary" href={routes.tools}>{t.hero.ctaSecondary}</a>
+        <a class="btn btn-primary" href={routes.products}>{t.hero.ctaPrimary}</a>
+        <a class="btn btn-secondary" href={routes.services}>{t.hero.ctaSecondary}</a>
       </div>
     </div>
   </section>
@@ -63,21 +29,48 @@ const tools =
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="kicker">{t.latest.kicker}</p>
-          <h2 class="heading-lg" style="margin-bottom: 0;">{t.latest.title}</h2>
+          <p class="kicker">{t.productsSection.kicker}</p>
+          <h2 class="heading-lg" style="margin-bottom: 0;">{t.productsSection.title}</h2>
         </div>
-        <a class="mono-meta" href={routes.writing}>{t.latest.viewAll} →</a>
+        <a class="mono-meta" href={routes.products}>{t.productsSection.viewAll} →</a>
       </div>
 
-      {latest.length > 0 ? (
-        <div class="stack-md">
-          {latest.map((entry) => (
-            <ArticleCard entry={entry} lang={lang} />
-          ))}
-        </div>
-      ) : (
-        <div class="callout">{t.latest.empty}</div>
-      )}
+      <div class="grid-2">
+        <article class="card product-card-dakra">
+          <div class="card-meta">
+            <span class="product-dot product-dot-dakra" aria-hidden="true"></span>
+            <span class="badge badge-live">{t.productsSection.dakra.status}</span>
+          </div>
+          <h3 class="heading-md" style="margin-bottom: 2px;">
+            {t.productsSection.dakra.name}{' '}
+            <span class="mono-meta" style="font-weight: 400;">{t.productsSection.dakra.byline}</span>
+          </h3>
+          <p class="lead" style="font-size: 14px; margin-top: var(--space-sm);">
+            {t.productsSection.dakra.summary}
+          </p>
+          <div class="tag-row">
+            {t.productsSection.dakra.tags.map((tag) => (
+              <span class="tech-tag">{tag}</span>
+            ))}
+          </div>
+          <div class="actions" style="margin-top: var(--space-lg);">
+            <a class="btn btn-primary" href={SITE.dakraUrl} target="_blank" rel="noopener noreferrer">
+              {t.productsSection.dakra.cta}
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-meta">
+            <span class="badge badge-beta">{t.productsSection.lab.status}</span>
+          </div>
+          <h3 class="heading-md">{t.productsSection.lab.name}</h3>
+          <p class="lead" style="font-size: 14px;">{t.productsSection.lab.summary}</p>
+          <div class="actions" style="margin-top: var(--space-lg);">
+            <a class="btn btn-secondary" href={routes.contact}>{t.productsSection.lab.cta}</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -85,21 +78,43 @@ const tools =
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="kicker">{t.homeTools.kicker}</p>
-          <h2 class="heading-lg" style="margin-bottom: 0;">{t.homeTools.title}</h2>
+          <p class="kicker">{t.servicesSection.kicker}</p>
+          <h2 class="heading-lg" style="margin-bottom: var(--space-sm);">{t.servicesSection.title}</h2>
+          <p class="lead" style="font-size: 15px;">{t.servicesSection.lead}</p>
         </div>
-        <a class="mono-meta" href={routes.tools}>{t.homeTools.viewAll} →</a>
+        <a class="mono-meta" href={routes.services}>{t.servicesSection.viewAll} →</a>
       </div>
 
       <div class="grid-2">
-        {tools.map((tool) => (
-          <a class="card card-link" href={tool.href}>
+        {t.servicesSection.items.map((svc) => (
+          <article class="card">
             <div class="card-meta">
-              <span class="badge">{tool.badge}</span>
+              <span class="badge">{svc.tag}</span>
             </div>
-            <h3 class="heading-md">{tool.title}</h3>
-            <p class="lead" style="font-size: 14px;">{tool.description}</p>
-          </a>
+            <h3 class="heading-md">{svc.title}</h3>
+            <p class="lead" style="font-size: 14px;">{svc.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-bordered">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">{t.principlesSection.kicker}</p>
+          <h2 class="heading-lg" style="margin-bottom: 0;">{t.principlesSection.title}</h2>
+        </div>
+        <a class="mono-meta" href={routes.principles}>{t.principlesSection.viewAll} →</a>
+      </div>
+
+      <div class="grid-3">
+        {t.principlesSection.items.map((item) => (
+          <article class="card">
+            <h3 class="heading-md">{item.title}</h3>
+            <p class="lead" style="font-size: 14px;">{item.body}</p>
+          </article>
         ))}
       </div>
     </div>
