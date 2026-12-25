@@ -1,41 +1,57 @@
 ---
-title: "Por qué la IA empresarial falla cuando los datos maestros siguen en planillas"
-description: "Sin definiciones compartidas ni un golden record auditable, un modelo de lenguaje solo acelera inconsistencias que ya existían en la operación."
+title: "Agentes de IA sobre datos corporativos: política como código y datos maestros"
+description: "Por qué gobernar agentes con comités mensuales y PDFs falla a velocidad de máquina, y qué contrato técnico mínimo exige exponer datos a un modelo."
 lang: "es"
 translationKey: "ai-without-master-data"
 pubDate: 2026-12-24
 category: "ai-governance"
 kind: "essay"
 featured: true
-readingMinutes: 4
+readingMinutes: 5
 ---
 
-Muchas iniciativas de IA corporativa tropiezan por el mismo motivo: se invierte en el modelo antes de resolver cuál es la fuente oficial del dato.
+Muchos directorios intentan gobernar la IA con el mismo mecanismo que usaron la última década: comités mensuales, políticas en PDF de cuarenta páginas y planillas de seguimiento.
 
-Cuando una organización tiene el mismo activo, cliente o proyecto registrado con nombres, códigos y jerarquías distintas en cinco sistemas diferentes, conectar un agente o un asistente generativo no ordena ese caos. Solo lo vuelve más rápido y más convincente al responder.
+Apenas entran agentes con capacidad de consultar tablas o ejecutar herramientas, ese ritmo deja de alcanzar. Un agente con credenciales amplias puede leer columnas sensibles, cruzar métricas incompatibles y disparar costos en minutos, bastante antes de que el comité agende su próxima sesión.
 
-## El síntoma real no es técnico, es de propiedad
+## Un fallo concreto cuando falta capa semántica
 
-En la práctica, el problema rara vez es la falta de capacidad de cómputo o de un modelo más grande. Suele aparecer en tres puntos concretos:
+Supón que un asistente responde a gerencia *"cuánta energía proyectada tenemos en cartera activa a 10 años"*. Si el agente consulta directo las tablas crudas de tres fuentes distintas sin un modelo semántico gobernado, pasan tres cosas comunes:
 
-1. **Sin llave común entre sistemas:** el ERP de mantenimiento, el inventario regulatorio, el GIS y las planillas de control describen la misma entidad física con identificadores incompatibles.
-2. **Definiciones contradictorias:** dos áreas reportan el mismo indicador con reglas de negocio distintas y nadie tiene mandato claro para dirimir cuál manda.
-3. **Calidad reactiva:** los errores se corrigen a mano en el archivo final minutos antes de un comité, pero nunca vuelven corregidos a la fuente.
+1. Mezcla proyectos detenidos o abandonados que la regla de negocio excluye del reporte oficial.
+2. Suma potencia (MW) con energía (MWh) porque las columnas no tienen unidad ni descripción semántica.
+3. Duplica proyectos cuyos nombres difieren entre el sistema de desarrollo y el de finanzas porque nunca hubo una tabla maestra de nombres normalizados.
 
-## Empezar con un MVP gobernado en vez de un proyecto eterno
+El modelo responde con seguridad y en buen español, pero el número está malo.
 
-Una trampa frecuente es creer que ordenar datos maestros exige comprar de inmediato una plataforma MDM comercial de alto costo y esperar dos años para ver resultados.
+## Contrato técnico mínimo: política como código
 
-Por ahora, suele funcionar mucho mejor acotar un dominio crítico, usar la plataforma de datos que la compañía ya opera (por ejemplo, una arquitectura Bronze, Silver y Gold con reglas explícitas de calidad) y acordar con los dueños del negocio un primer *golden record* auditable.
+Para dar autonomía acotada a un agente sobre datos corporativos, la política tiene que ejecutarse en tiempo de corrida, no vivir en un documento compartido. En la práctica, son tres piezas:
 
-La IA sí puede ayudar en esa etapa: por ejemplo, proponiendo cruces probables entre registros heterogéneos para reducir trabajo manual. Pero la validación final y las reglas de negocio siguen siendo responsabilidad humana, no del modelo.
+```json
+{
+  "agent_identity": "svc_agent_portfolio_readonly",
+  "auth_mode": "scoped_service_principal",
+  "allowed_views": [
+    "gold.dim_asset",
+    "gold.fact_portfolio_milestones"
+  ],
+  "denied_tags": ["contains_direct_pii=true"],
+  "row_security": "enforce_caller_rls",
+  "limits": {
+    "max_rows_per_query": 5000,
+    "allow_ddl_or_dml": false,
+    "audit_log_table": "governance.agent_query_audit"
+  }
+}
+```
 
-## Qué cambia cuando existe una base confiable
+1. **Identidad propia con privilegios mínimos:** el agente nunca hereda permisos de administrador ni lee tablas Bronze con PII crudo.
+2. **Lectura exclusiva sobre vistas Gold certificadas:** las exclusiones de negocio, la tabla maestra de nombres y las unidades ya vienen resueltas en el modelo semántico.
+3. **Límites y auditoría obligatoria:** tope de filas, solo lectura y registro automático de cada consulta ejecutada.
 
-Cuando el modelo semántico y los datos maestros tienen dueño, trazabilidad y reglas de acceso claras:
+## Dónde sí aporta valor la IA hoy
 
-- Los reportes ejecutivos dejan de discutir qué número es el correcto.
-- El cumplimiento de privacidad deja de ser un parche de última hora y pasa a ser minimización desde el diseño.
-- Cualquier iniciativa posterior de IA trabaja sobre contexto verificable, no sobre suposiciones.
+Esto no significa frenar todo uso de IA hasta tener datos perfectos. Donde mejor ha funcionado en nuestra experiencia es en tareas acotadas con revisión humana: por ejemplo, sugerir cruces probables entre registros heterogéneos para construir el *crosswalk* de MDM, o ayudar a detectar anomalías de clasificación en tablas migradas.
 
-Ordenar primero la base toma menos épica que lanzar una demo llamativa, pero es lo único que evita rehacer el trabajo seis meses después.
+Un PDF con principios éticos sirve para alinear a la organización. En producción, lo que mantiene a un agente dentro del carril son los datos maestros ordenados y las reglas codificadas en la plataforma.

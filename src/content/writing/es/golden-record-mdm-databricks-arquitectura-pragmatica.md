@@ -1,36 +1,70 @@
 ---
-title: "De planillas dispersas a un Golden Record en Databricks: arquitectura pragmática de MDM"
-description: "Cómo construir una primera versión gobernada de datos maestros integrando múltiples sistemas sobre la plataforma existente, sin gastar un orden de magnitud más en software."
+title: "Construir un Golden Record de activos en Databricks sin comprar una suite MDM"
+description: "Arquitectura Medallion, tabla de equivalencias en SQL y trade-offs reales al conciliar 5–6 sistemas con decenas de miles de activos."
 lang: "es"
 translationKey: "golden-record-mdm-databricks"
 pubDate: 2026-12-23
 category: "mdm"
 kind: "essay"
 featured: true
-readingMinutes: 5
+readingMinutes: 6
 ---
 
-Cuando una empresa gestiona decenas de miles de activos físicos repartidos entre el ERP de mantenimiento, inventarios regulatorios, sistemas GIS y más de cincuenta planillas de control, el problema rara vez es falta de datos. Es falta de una versión oficial.
+Cuando un activo físico aparece registrado en cinco o seis sistemas distintos (ERP de mantenimiento, inventario regulatorio, GIS, planillas de operación y descargas del coordinador sectorial), casi nunca existe una llave común entre ellos. En empresas con decenas de miles de activos, eso termina sosteniéndose con más de cincuenta planillas manuales que alguien cruza a mano cada mes.
 
-Cada sistema nombra e identifica el mismo activo de forma distinta. El resultado es predecible: horas de conciliación manual cada mes y discusiones recurrentes sobre qué reporte dice la verdad.
+Frente a ese escenario suele aparecer la opción de contratar una suite MDM comercial. El costo de licencia e implementación suele estar más de un orden de magnitud por encima de construir una primera versión sobre la plataforma de datos que la compañía ya paga.
 
-## El dilema clásico: comprar plataforma MDM o construir un MVP
+Lo que sigue es el patrón que usamos para sacar una Fase 1 en ~3 meses sobre Databricks (arquitectura Bronze, Silver y Gold) y dejar abierta la puerta a escalar después.
 
-Frente a este escenario suele aparecer una presión inmediata por contratar una herramienta comercial dedicada de Master Data Management.
+## 1. Modelo canónico antes que integraciones
 
-En la práctica, antes de comprometer un presupuesto más de un orden de magnitud superior y un calendario largo de implementación, conviene evaluar una alternativa pragmática: construir un **MVP de datos maestros sobre la plataforma de datos que la compañía ya opera**.
+Antes de escribir los ~10 flujos de integración, definimos una jerarquía común mínima (`Site -> Unit -> Equipment`) alineada con el estándar corporativo del grupo. Gastar tiempo en acordar esa jerarquía al principio evita rehacer todos los cruces cuando el proyecto se extiende a otras unidades o países.
 
-## Arquitectura Bronze, Silver y Gold para datos maestros
+Cada sistema fuente se ingesta en **Bronze** tal como viene, conservando su identificador original y la fecha de carga (`_ingested_at`). Nunca corregimos nombres en Bronze.
 
-Un diseño limpio para un primer dominio crítico (por ejemplo, activos) se sostiene sobre cuatro decisiones técnicas:
+## 2. La tabla de equivalencias (`crosswalk`) en Silver
 
-1. **Ingesta desacoplada (Bronze):** integrar las 5–6 fuentes reales (~10 flujos entre ERP, GIS, planillas estructuradas y fuentes públicas regulatorias) preservando el dato crudo y su trazabilidad de fecha.
-2. **Modelo canónico alineado (Silver):** normalizar las entidades hacia una jerarquía estándar y escalable (como `Site → Unit → Equipment`) pensada para crecer a otras unidades o países sin rehacer el diseño.
-3. **Conciliación asistida con validación humana:** usar reglas determinísticas para los cruces claros y apoyo de IA solo para proponer coincidencias probables entre registros ambiguos, dejando siempre la aprobación final en manos del dueño de datos del negocio.
-4. **Golden Record consumible (Gold):** publicar una tabla maestra gobernada y versionada que alimenta aguas abajo a Power BI, GIS, aplicaciones internas y reportes ejecutivos desde un único punto.
+El corazón de un MDM pragmático es una tabla de equivalencias auditable que separa tres cosas: el cruce determinístico, las sugerencias probabilísticas (incluyendo apoyo de IA) y la validación humana.
 
-## Qué se gana al iterar desde la realidad
+```sql
+CREATE TABLE silver.asset_crosswalk (
+  golden_asset_id   STRING NOT NULL,
+  source_system     STRING NOT NULL,   -- 'erp', 'gis', 'regulatory', 'sheet'
+  source_asset_id   STRING NOT NULL,
+  hierarchy_level   STRING NOT NULL,   -- 'site' | 'unit' | 'equipment'
+  match_method      STRING NOT NULL,   -- 'deterministic' | 'ai_suggested' | 'manual'
+  confidence_score  DECIMAL(4,3),
+  review_status     STRING NOT NULL,   -- 'approved' | 'pending_review' | 'rejected'
+  reviewed_by       STRING,
+  reviewed_at       TIMESTAMP
+) USING DELTA;
+```
 
-Esta aproximación tiene un límite honesto: no reemplaza todas las capacidades avanzadas de flujos de trabajo de un MDM corporativo regional. Pero resuelve el 80 % del problema operativo en un horizonte de meses, elimina decenas de planillas manuales y deja al negocio hablando el mismo idioma.
+En la primera corrida, las reglas determinísticas suelen cruzar cerca del 48 % de los registros. Es normal. Lo importante después de esa primera corrida es el feedback del dueño de datos sobre los casos en `pending_review`. Con ese feedback ajustas las reglas y la segunda corrida sube rápido.
 
-Por ahora entrega valor medible a una fracción del costo; la idea es que, si mañana la organización escala a una solución regional, el modelo común y las reglas de gobierno ya estén validados en producción.
+Usar IA para proponer candidatos sobre nombres inconsistentes ahorra semanas de revisión manual, pero ninguna fila pasa a **Gold** sin estado `approved`.
+
+## 3. Qué se publica en Gold
+
+La capa **Gold** expone una tabla maestra única (`gold.dim_asset`) con:
+
+- Identificador canónico estable (`golden_asset_id`).
+- Jerarquía validada (`site_id`, `unit_id`, `equipment_id`).
+- Reglas de precedencia por atributo (qué sistema manda para ubicación, cuál manda para estado operativo y cuál manda para código regulatorio).
+
+Desde esa tabla única consumen Power BI, GIS, aplicaciones internas y reportes ejecutivos.
+
+## 4. Trade-off real: MVP en Databricks vs. suite MDM comercial
+
+| Dimensión | MVP sobre plataforma existente | Suite MDM comercial |
+|---|---|---|
+| Horizonte Fase 1 | ~3 meses (8 entregables acotados) | 9–18 meses de implementación |
+| Costo relativo | 1x (cómputo y equipo existente) | >10x (licencias + integrador) |
+| Interfaz de stewardship | Liviana (Power App / planilla controlada) | Flujos nativos multi-aprobador |
+| Escritura en tiempo real al ERP | No incluida en Fase 1 | Soportada vía conectores |
+
+## El límite honesto
+
+Este enfoque no incluye escritura bidireccional en tiempo real hacia el ERP ni un portal complejo de resolución de conflictos multi-país. Si la compañía llega a necesitar eso a escala regional, el modelo común y la tabla de equivalencias ya validados se migran sin partir de cero.
+
+Por ahora resuelve el cuello de botella real y elimina decenas de planillas manuales. La idea es validar las reglas de negocio en producción antes de comprar software más caro.

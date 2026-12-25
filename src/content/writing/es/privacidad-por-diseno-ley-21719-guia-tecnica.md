@@ -1,58 +1,84 @@
 ---
-title: "Privacidad por Diseño ante la Ley 21.719: guía técnica de ingeniería de datos"
-description: "Cómo aplicar minimización de columnas, trazabilidad de tratamiento y control de acceso en plataformas analíticas antes del 15 de octubre de 2027."
+title: "Privacidad por Diseño ante la Ley 21.719: patrones técnicos en SQL y catálogo"
+description: "Minimización por lista blanca (descartando >100 columnas innecesarias), etiquetas en Unity Catalog, RAT vivo y manejo de supresión sin romper agregados históricos."
 lang: "es"
 translationKey: "privacy-by-design-law-21719"
 pubDate: 2026-12-24
 category: "privacy"
 kind: "guide"
 featured: true
-readingMinutes: 6
+readingMinutes: 7
 ---
 
-> **Alcance:** esta guía es estrictamente técnica y operativa (ingeniería y gobierno de datos). No constituye asesoría legal. La Ley 21.719 de protección de datos personales en Chile fue postergada mediante la Ley 21.855 (publicada el 23 de noviembre de 2026) y entra en vigencia el **15 de octubre de 2027**.
+> **Alcance:** guía estrictamente técnica de ingeniería y gobierno de datos (no es asesoría legal). En Chile, la Ley 21.719 fue postergada por la Ley 21.855 (23 de noviembre de 2026) y entra en vigencia el **15 de octubre de 2027**.
 
-La mayoría de los problemas de cumplimiento en analítica no nacen en los contratos, sino en pipelines que copian tablas completas *"por si acaso"* se necesitan después.
+En proyectos analíticos el problema más común con datos personales ocurre en el primer paso del pipeline: alguien copia una tabla completa de RR.HH. o clientes con `SELECT *` hacia la capa Silver *"por si después piden otro campo"*. En un caso real de analítica de personas, al revisar el uso efectivo de los reportes descartamos **más de 100 columnas** que nadie usaba y que exponían atributos personales innecesarios.
 
-Cuando se acerca una auditoría o una nueva exigencia regulatoria, intentar limpiar decenas de reportes y datasets ya publicados cuesta varias veces más que aplicar **Privacidad por Diseño** desde la ingesta.
+Limpiar decenas de modelos semánticos ya publicados toma mucho más tiempo que aplicar controles simples desde la ingesta.
 
-## 1. Minimización de atributos en la capa de ingesta
+## 1. Minimización por lista blanca (*allowlist*) y llaves subrogadas
 
-Un patrón frecuente en datasets corporativos (por ejemplo, de personas o clientes) es arrastrar más de cien columnas desde el sistema transaccional hacia la capa analítica, cuando los indicadores de negocio solo necesitan una fracción mínima.
+En vez de copiar toda la tabla y ocultar columnas en el reporte, declaramos exactamente qué columnas cruzan de Bronze a Silver y reemplazamos identificadores directos (RUT, correo, teléfono) por una llave subrogada.
 
-Regla práctica de ingeniería:
+```sql
+-- Silver: solo columnas necesarias para indicadores de dotación y rotación
+CREATE OR REPLACE TABLE silver.hr_headcount_min AS
+SELECT
+  sha2(concat(employee_national_id, '${secret_salt}'), 256) AS employee_sk,
+  business_unit_code,
+  country_code,
+  job_family,
+  contract_type,
+  hire_month,
+  termination_month
+FROM bronze.hr_employees_raw;
 
-- **Ingesta por lista blanca (*allowlist*), no por exclusión:** declarar explícitamente qué columnas entran a la capa Silver y Gold en vez de hacer `SELECT *`.
-- **Separación de identificadores directos:** aislar RUT, correo, teléfono o dirección en tablas restringidas; entregar llaves subrogadas (*surrogate keys*) a los modelos semánticos de consumo general.
-- **Revisión de columnas de texto libre:** los campos de comentarios u observaciones suelen acumular datos sensibles sin estructura y requieren evaluación explícita antes de habilitarlos para BI o IA.
+-- Etiquetado técnico directo en Unity Catalog
+ALTER TABLE silver.hr_headcount_min
+SET TAGS (
+  'data_domain' = 'people',
+  'contains_direct_pii' = 'false',
+  'retention_months' = '60'
+);
+```
 
-## 2. Registro técnico de tratamiento (RAT) vivo
+Los identificadores directos quedan aislados en una tabla restringida (`restricted.hr_identity_map`) a la que solo acceden procesos autorizados, nunca los reportes de consumo general.
 
-Un Registro de Actividades de Tratamiento (RAT) mantenido en una planilla estática queda obsoleto al primer cambio de esquema. Para que sea sostenible:
+## 2. Campos de texto libre: el punto ciego habitual
 
-| Dimensión técnica | Qué documentar en el catálogo |
+Aunque elimines las columnas de RUT y correo, las columnas de observaciones o comentarios suelen traer nombres, licencias médicas o datos de contacto escritos a mano. Si una columna de texto libre no tiene un uso analítico explícito, déjala fuera de Silver y fuera de cualquier índice vectorial de IA.
+
+## 3. Registro técnico de tratamiento (RAT) consultable
+
+Mantener el Registro de Actividades de Tratamiento (RAT) en un Excel suelto falla apenas alguien agrega una tabla nueva. Si guardas los metadatos en el catálogo o en una tabla versionada junto al pipeline, una auditoría se responde con una consulta:
+
+| Campo del RAT técnico | Ejemplo concreto |
 |---|---|
-| **Origen y finalidad** | Sistema fuente, tabla exacta y propósito analítico específico |
-| **Clasificación de columnas** | Etiquetas de datos personales, sensibles o identificadores |
-| **Base de retención** | Ventana temporal de almacenamiento y regla de purga o anonimización |
-| **Consumidores aguas abajo** | Modelos semánticos, reportes, APIs o agentes que leen la tabla |
+| `table_fqn` | `silver.hr_headcount_min` |
+| `source_system` | `ERP_HR.employees` |
+| `purpose` | Indicadores agregados de dotación y rotación mensual |
+| `pii_classification` | Pseudonimizado (sin identificadores directos) |
+| `access_group` | `grp_analytics_people_readers` (vía SSO) |
+| `retention_rule` | 60 meses; purga programada mensual |
+| `data_owner` | Gerencia de Personas (rol, no persona) |
 
-Mantener estos metadatos junto al catálogo de datos (por ejemplo, Unity Catalog o equivalente) permite responder auditorías desde la plataforma en vez de perseguir correos.
+## 4. Cómo manejar solicitudes de supresión sin romper la historia
 
-## 3. Control de acceso por principio de mínimo privilegio
+Una pregunta técnica que suele quedar sin resolver hasta tarde es qué pasa cuando una persona ejerce su derecho de supresión, pero la compañía necesita conservar sus métricas históricas agregadas (por ejemplo, dotación de 2025).
 
-El acceso a datos personales en entornos analíticos conviene estructurarlo en tres capas complementarias:
+Si desacoplaste la identidad en `restricted.hr_identity_map`:
 
-1. **Autenticación federada (SSO):** sin cuentas locales compartidas ni credenciales incrustadas en scripts.
-2. **Permisos por grupo y dominio:** acceso concedido a roles funcionales, nunca a personas individuales de forma permanente.
-3. **Seguridad a nivel de fila y columna (RLS / CLS):** en modelos compartidos entre países o unidades de negocio, restringir visibilidad dentro de un único modelo gobernado en lugar de duplicar copias descontroladas del mismo dataset.
+1. Eliminas o sobreescribes el registro en `restricted.hr_identity_map` (destruyendo el vínculo entre la persona y `employee_sk`).
+2. Los agregados históricos en Gold (`dotación por mes y unidad`) siguen cuadrando sin exponer a ningún individuo identificable.
 
-## 4. Checklist técnico mínimo antes de octubre de 2027
+## 5. Control de acceso en tres capas
 
-- [ ] Inventario de datasets analíticos que contienen datos personales o identificables.
-- [ ] Eliminación de columnas innecesarias en las capas Silver y Gold (minimización efectiva).
-- [ ] Etiquetado de confidencialidad y dueños técnicos asignados por dominio.
-- [ ] Control de acceso con SSO, grupos funcionales y trazabilidad de consultas (logs de auditoría).
-- [ ] Procedimiento probado para responder solicitudes de acceso, rectificación o supresión sin romper la integridad referencial histórica.
+1. **Autenticación con SSO:** sin cuentas locales compartidas ni claves fijas en notebooks o gateways.
+2. **Permisos por grupo funcional:** nunca permisos permanentes a usuarios individuales.
+3. **RLS / CLS en un solo modelo:** restringir filas por país o unidad sobre el mismo modelo semántico, en lugar de duplicar archivos `.pbix` sin trazabilidad.
 
-Por ahora, el mejor punto de partida no es reescribir toda la plataforma, sino tomar el dataset con mayor exposición de datos personales, aplicar minimización y control de acceso, y convertir ese estándar en plantilla para el resto.
+## Por dónde partir sin frenar todo
+
+Toma el dataset con mayor volumen de datos personales que ya esté en producción, haz la lista blanca de columnas, etiqueta la tabla en el catálogo y documenta su fila en el RAT técnico. Una vez probado ese flujo en un dominio, repetirlo en el resto toma una fracción del tiempo.
+
+También puedes usar el [checklist técnico de 12 controles](/es/herramientas/checklist-ley-21719/) para evaluar tu plataforma y exportar un resumen en Markdown.

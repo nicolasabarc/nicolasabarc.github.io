@@ -1,41 +1,57 @@
 ---
-title: "Why enterprise AI fails when master data still lives in spreadsheets"
-description: "Without shared definitions and an auditable golden record, a language model only accelerates inconsistencies that already existed in operations."
+title: "Enterprise AI agents on corporate data: policy as code and master data"
+description: "Why monthly committees and 40-page PDFs fail at machine speed, and the minimum technical contract needed before exposing tables to an agent."
 lang: "en"
 translationKey: "ai-without-master-data"
 pubDate: 2026-12-24
 category: "ai-governance"
 kind: "essay"
 featured: true
-readingMinutes: 4
+readingMinutes: 5
 ---
 
-Most enterprise AI initiatives stall for the same reason: teams invest in the model before agreeing on which source of data is official.
+Many executive boards still govern AI with the same cadence they used for the past decade: monthly committees, forty-page policy PDFs, and tracking spreadsheets.
 
-When the same physical asset, customer, or project is stored under different names, IDs, and hierarchies across five operational systems, connecting an assistant or agent does not fix that fragmentation. It only delivers inconsistent answers faster and with more confidence.
+Once agents can query databases and invoke tools, that cadence breaks down. An agent with broad credentials can read sensitive columns, join incompatible metrics, and rack up compute costs in minutes—well before the next committee meeting is even scheduled.
 
-## The root issue is ownership, not compute
+## A concrete failure without a semantic layer
 
-In day-to-day operations, the bottleneck is rarely model capability. It usually shows up in three places:
+Suppose an assistant is asked for *"total projected energy in the active 10-year pipeline."* If the agent queries raw tables from three source systems without a governed semantic model, three routine bugs show up:
 
-1. **No shared key across systems:** maintenance ERPs, regulatory inventories, GIS layers, and control spreadsheets describe the same entity with incompatible identifiers.
-2. **Conflicting business definitions:** two departments report the same metric using different exclusion rules, and nobody owns the canonical definition.
-3. **Reactive data quality:** issues are patched manually right before an executive review, but fixes never flow back to the source.
+1. It includes stopped or abandoned projects that official business rules exclude.
+2. It mixes power (MW) with energy (MWh) because columns lack explicit units and semantic metadata.
+3. It double-counts projects whose names differ between engineering and finance systems because there is no canonical crosswalk table.
 
-## Start with a governed MVP instead of a multi-year rewrite
+The model answers fluently and with confidence, and the number is still wrong.
 
-A common trap is assuming Master Data Management requires buying a heavy commercial MDM suite upfront and waiting two years to show value.
+## Minimum technical contract: policy as code
 
-A more pragmatic path is scoping a single high-impact domain, using the data platform the organization already runs (such as a Bronze, Silver, and Gold medallion pipeline with explicit quality checks), and working with business data owners to ship a first auditable golden record.
+Giving an agent scoped autonomy over corporate data requires rules that execute at runtime rather than sitting in a shared folder. Three concrete controls do most of the heavy lifting:
 
-AI can assist during that phase—for example, suggesting candidate matches across heterogeneous systems to cut down manual reconciliation. Still, final validation and business rules belong to accountable owners, not the model.
+```json
+{
+  "agent_identity": "svc_agent_portfolio_readonly",
+  "auth_mode": "scoped_service_principal",
+  "allowed_views": [
+    "gold.dim_asset",
+    "gold.fact_portfolio_milestones"
+  ],
+  "denied_tags": ["contains_direct_pii=true"],
+  "row_security": "enforce_caller_rls",
+  "limits": {
+    "max_rows_per_query": 5000,
+    "allow_ddl_or_dml": false,
+    "audit_log_table": "governance.agent_query_audit"
+  }
+}
+```
 
-## What changes once the foundation is reliable
+1. **Dedicated least-privilege identity:** the agent never inherits admin credentials and never touches Bronze tables containing raw PII.
+2. **Read-only access to certified Gold views:** business exclusions, canonical names, and measurement units are already enforced inside the semantic layer.
+3. **Hard limits and mandatory logging:** row caps, read-only execution, and automatic logging of every query.
 
-When master data and semantic models have clear ownership, lineage, and access controls:
+## Where AI works well right now
 
-- Executive reviews focus on decisions instead of debating which spreadsheet is right.
-- Privacy compliance becomes minimization by design rather than a last-minute audit scramble.
-- Downstream AI systems operate on verifiable context instead of guesswork.
+Waiting for spotless data before using LLMs is unrealistic too. Where they have delivered immediate value in our work is scoped tasks with human sign-off: proposing candidate cross-system matches for an MDM crosswalk, or flagging unclassified records after a platform migration.
 
-Fixing the foundation is less glamorous than launching a flashy demo, yet it is the only way to avoid rebuilding the same solution six months later.
+A PDF of AI principles helps align leadership. In production, what keeps an agent on the rails is ordered master data and executable rules inside the platform.

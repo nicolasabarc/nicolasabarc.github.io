@@ -13,6 +13,37 @@ const t = UI[lang];
 const routes = ROUTES[lang];
 const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
 const latest = (await getPublishedWriting(lang)).slice(0, 4);
+
+const tools =
+  lang === 'es'
+    ? [
+        {
+          badge: 'PRIVACIDAD · 12 CONTROLES',
+          title: 'Checklist técnico de Privacidad por Diseño (Ley 21.719)',
+          description: 'Revisión de minimización, catálogo RAT, acceso y auditoría con exportación a Markdown.',
+          href: '/es/herramientas/checklist-ley-21719/',
+        },
+        {
+          badge: 'MDM · 8 CRITERIOS',
+          title: 'Diagnóstico de madurez MDM (MVP vs. suite comercial)',
+          description: 'Puntaje rápido para decidir si partir con un Golden Record en tu plataforma actual.',
+          href: '/es/herramientas/diagnostico-madurez-mdm/',
+        },
+      ]
+    : [
+        {
+          badge: 'PRIVACY · 12 CONTROLS',
+          title: 'Privacy by Design technical checklist (Law 21.719)',
+          description: 'Review minimization, catalog lineage, access controls, and audit logs with Markdown export.',
+          href: '/en/tools/law-21719-privacy-checklist/',
+        },
+        {
+          badge: 'MDM · 8 CRITERIA',
+          title: 'MDM maturity diagnostic (MVP vs. commercial suite)',
+          description: 'Quick score to decide whether to ship a Golden Record on your current data platform first.',
+          href: '/en/tools/mdm-maturity-diagnostic/',
+        },
+      ];
 ---
 
 <BaseLayout lang={lang} canonicalPath={routes.home} alternateUrl={altRoutes.home} currentSection="home">
@@ -23,28 +54,12 @@ const latest = (await getPublishedWriting(lang)).slice(0, 4);
       <p class="lead">{t.hero.lead}</p>
       <div class="actions">
         <a class="btn btn-primary" href={routes.writing}>{t.hero.ctaPrimary}</a>
-        <a class="btn btn-secondary" href={routes.about}>{t.hero.ctaSecondary}</a>
+        <a class="btn btn-secondary" href={routes.tools}>{t.hero.ctaSecondary}</a>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="container">
-      <p class="kicker">{t.pillars.kicker}</p>
-      <h2 class="heading-lg" style="margin-bottom: var(--space-xl);">{t.pillars.title}</h2>
-      <div class="grid-3">
-        {t.pillars.items.map((item) => (
-          <article class="card">
-            <span class="badge" style="margin-bottom: var(--space-md);">{item.tag}</span>
-            <h3 class="heading-md">{item.title}</h3>
-            <p class="lead" style="font-size: 14px;">{item.body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-bordered">
     <div class="container">
       <div class="section-head">
         <div>
@@ -63,6 +78,30 @@ const latest = (await getPublishedWriting(lang)).slice(0, 4);
       ) : (
         <div class="callout">{t.latest.empty}</div>
       )}
+    </div>
+  </section>
+
+  <section class="section section-bordered">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">{t.homeTools.kicker}</p>
+          <h2 class="heading-lg" style="margin-bottom: 0;">{t.homeTools.title}</h2>
+        </div>
+        <a class="mono-meta" href={routes.tools}>{t.homeTools.viewAll} →</a>
+      </div>
+
+      <div class="grid-2">
+        {tools.map((tool) => (
+          <a class="card card-link" href={tool.href}>
+            <div class="card-meta">
+              <span class="badge">{tool.badge}</span>
+            </div>
+            <h3 class="heading-md">{tool.title}</h3>
+            <p class="lead" style="font-size: 14px;">{tool.description}</p>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>

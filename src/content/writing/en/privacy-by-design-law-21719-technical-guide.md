@@ -1,58 +1,84 @@
 ---
-title: "Privacy by Design for Chile's Law 21.719: a data engineering guide"
-description: "Applying attribute minimization, processing lineage, and least-privilege access controls across analytics platforms ahead of October 15, 2027."
+title: "Privacy by Design for Chile's Law 21.719: SQL and catalog patterns"
+description: "Allowlist minimization (dropping >100 unused columns), Unity Catalog tags, a queryable processing record, and handling deletion requests without breaking historical aggregates."
 lang: "en"
 translationKey: "privacy-by-design-law-21719"
 pubDate: 2026-12-24
 category: "privacy"
 kind: "guide"
 featured: true
-readingMinutes: 6
+readingMinutes: 7
 ---
 
-> **Scope:** this guide covers data engineering and governance practices only. It is not legal advice. Chile's Personal Data Protection Law (Law 21.719) was deferred via Law 21.855 (published November 23, 2026) and enters into force on **October 15, 2027**.
+> **Scope:** strictly data engineering and governance patterns (not legal advice). Chile's Personal Data Protection Law (Law 21.719) was deferred via Law 21.855 (Nov 23, 2026) and takes effect on **October 15, 2027**.
 
-Most compliance failures in analytics do not originate in legal contracts—they start in pipelines that copy entire operational tables *"just in case"* someone needs them later.
+In analytics work, most personal-data exposure starts on day one of a pipeline: someone runs `SELECT *` from an HR or customer table into Silver *"in case someone asks for another column later."* In one real people-analytics dataset, auditing actual report usage let us drop **over 100 columns** that nobody used and that unnecessarily exposed personal attributes.
 
-Trying to retroactively scrub dozens of published reports and downstream datasets costs far more than enforcing **Privacy by Design** at ingestion.
+Scrubbing dozens of published semantic models later takes far more effort than enforcing simple ingestion rules up front.
 
-## 1. Attribute minimization at ingestion
+## 1. Allowlist minimization and surrogate keys
 
-A common pattern in corporate datasets (such as HR or customer tables) is pulling over a hundred columns from the source system into the analytics layer when business metrics only require a small subset.
+Instead of copying the full table and hiding columns in BI, declare the exact columns allowed into Silver and replace direct identifiers (national ID, email, phone) with a surrogate key.
 
-Practical engineering rules:
+```sql
+-- Silver: only columns required for headcount and turnover metrics
+CREATE OR REPLACE TABLE silver.hr_headcount_min AS
+SELECT
+  sha2(concat(employee_national_id, '${secret_salt}'), 256) AS employee_sk,
+  business_unit_code,
+  country_code,
+  job_family,
+  contract_type,
+  hire_month,
+  termination_month
+FROM bronze.hr_employees_raw;
 
-- **Allowlist ingestion instead of `SELECT *`:** declare explicitly which columns move into Silver and Gold layers.
-- **Isolate direct identifiers:** keep national IDs, emails, phone numbers, and street addresses in restricted tables, exposing surrogate keys to general-purpose semantic models.
-- **Audit free-text columns:** notes and comment fields routinely collect unstructured personal data and need explicit review before feeding BI or AI workflows.
+-- Technical classification directly in Unity Catalog
+ALTER TABLE silver.hr_headcount_min
+SET TAGS (
+  'data_domain' = 'people',
+  'contains_direct_pii' = 'false',
+  'retention_months' = '60'
+);
+```
 
-## 2. Keeping a living technical processing record
+Direct identifiers remain isolated in a restricted table (`restricted.hr_identity_map`) accessible only to authorized workflows, never to general analytics consumers.
 
-A Record of Processing Activities (ROPA / RAT) stored in a static spreadsheet goes stale on the first schema change. To keep it accurate:
+## 2. Free-text columns: the usual blind spot
 
-| Technical dimension | What to store in the data catalog |
+Even after stripping ID and email columns, free-text comment fields routinely contain names, medical notes, or phone numbers typed by hand. If a free-text column has no explicit analytical requirement, keep it out of Silver and out of any AI vector index.
+
+## 3. A queryable technical Record of Processing (ROPA / RAT)
+
+A processing register maintained in a static spreadsheet drifts the moment someone adds a table. Storing those metadata fields in the data catalog or a versioned table turns audits into a query:
+
+| Technical ROPA field | Concrete example |
 |---|---|
-| **Source & purpose** | Upstream system, exact table, and specific analytical purpose |
-| **Column classification** | Tags for personal, sensitive, or directly identifying attributes |
-| **Retention rule** | Storage window and automated purge or anonymization policy |
-| **Downstream consumers** | Semantic models, dashboards, APIs, or agents reading the table |
+| `table_fqn` | `silver.hr_headcount_min` |
+| `source_system` | `ERP_HR.employees` |
+| `purpose` | Monthly headcount and turnover aggregates |
+| `pii_classification` | Pseudonymized (no direct identifiers) |
+| `access_group` | `grp_analytics_people_readers` (via SSO) |
+| `retention_rule` | 60 months; scheduled monthly purge |
+| `data_owner` | People Operations (role, not an individual) |
 
-Keeping these metadata tags inside the platform catalog (such as Unity Catalog or equivalent) lets teams answer audits directly from system state rather than email threads.
+## 4. Handling deletion requests without breaking historical metrics
 
-## 3. Least-privilege access in three layers
+An edge case teams often leave until too late is how to honor a deletion request while keeping historical aggregate counts (such as 2025 headcount) intact.
 
-Access to personal attributes in analytics environments works best when enforced consistently:
+When identity is decoupled in `restricted.hr_identity_map`:
 
-1. **Federated authentication (SSO):** no shared local accounts and no hardcoded credentials in scripts.
-2. **Role- and domain-based groups:** permissions granted to functional groups rather than permanent ad-hoc grants to individuals.
-3. **Row- and column-level security (RLS / CLS):** in multi-country or multi-unit semantic models, enforce visibility rules on a single governed model instead of cloning unmanaged copies.
+1. Delete or overwrite the person's row in `restricted.hr_identity_map`, breaking the link to `employee_sk`.
+2. Historical Gold aggregates (`monthly headcount by unit`) remain accurate without exposing an identifiable individual.
 
-## 4. Minimum technical checklist before October 2027
+## 5. Three-layer access control
 
-- [ ] Inventory of analytical datasets containing personal or identifiable records.
-- [ ] Removal of unnecessary columns in Silver and Gold layers (true minimization).
-- [ ] Confidentiality labels and named data owners per domain.
-- [ ] SSO access control, group-based permissions, and query audit logs.
-- [ ] Tested procedure to handle access, rectification, or deletion requests without breaking historical referential integrity.
+1. **SSO authentication:** no shared local accounts and no hardcoded credentials in notebooks or gateways.
+2. **Role-based groups:** permissions assigned to functional groups rather than permanent user-level grants.
+3. **Single-model RLS / CLS:** scope rows by country or business unit inside one governed semantic model instead of cloning unmanaged `.pbix` copies.
 
-The pragmatic starting point is not rewriting the entire platform at once—it is picking the single dataset with the highest personal-data exposure, applying minimization and access controls end-to-end, and turning that implementation into the standard template for every domain that follows.
+## Where to start without stalling delivery
+
+Pick the single production dataset with the highest personal-data exposure, apply column allowlisting, tag the table in the catalog, and log its entry in the technical processing register. Once that pattern works for one domain, replicating it across the rest goes much faster.
+
+You can also run the [12-control technical checklist](/en/tools/law-21719-privacy-checklist/) to score your platform and export a Markdown summary.

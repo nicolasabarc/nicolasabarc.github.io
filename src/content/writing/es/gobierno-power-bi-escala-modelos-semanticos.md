@@ -1,40 +1,68 @@
 ---
-title: "Gobierno de Power BI a escala: de reportes dispersos a modelos semánticos gobernados"
-description: "Cómo pasar de decenas de reportes duplicados y licencias subutilizadas a un estándar adoptado con flujo de aprobación, RLS multi-país y migración con TMDL."
+title: "Gobierno de Power BI a escala: modelo único con RLS, TMDL y flujo de aprobación"
+description: "Cómo pasar de reportes sin descripción y archivos .pbix duplicados por país a un modelo semántico versionado en Git con migración DirectQuery a Import."
 lang: "es"
 translationKey: "power-bi-governance-scale"
 pubDate: 2026-12-22
 category: "architecture"
 kind: "essay"
 featured: true
-readingMinutes: 5
+readingMinutes: 6
 ---
 
-En muchas empresas el crecimiento de Power BI sigue el mismo patrón: empieza con entusiasmo y termina con cientos de reportes sin descripción, métricas repetidas con fórmulas distintas y licencias asignadas a personas que no las usan.
+Cuando auditamos el uso de Power BI en una operación con varias unidades de negocio, casi la mitad de los reportes publicados no tenía descripción, había licencias asignadas sin uso y existían copias paralelas del mismo dashboard para distintos países. Después de una migración de plataforma, además, cerca del 60 % de los registros de una base general apareció sin clasificar.
 
-El impulso habitual frente a ese desorden es restringir todo de golpe. Pero cuando el gobierno se percibe como un freno burocrático, las áreas simplemente vuelven a exportar datos a Excel.
+Si frente a eso bloqueas toda publicación, las áreas vuelven a exportar a Excel. El camino que nos funcionó fue reducir la fricción del estándar correcto en tres puntos concretos.
 
-## 1. Gobierno que habilita en lugar de bloquear
+## 1. Flujo de aprobación liviano en cuatro roles
 
-Para que una política de BI sea adoptada por decenas de publicadores de distintas unidades de negocio, conviene apoyarla en cuatro piezas concretas:
+En vez de un comité mensual lento, dividimos la revisión previa a producción en chequeos cortos con responsabilidad explícita:
 
-1. **Flujo de aprobación en niveles claros:** separar la validación técnica (modelo, rendimiento, seguridad) de la validación de negocio (dueño del proceso y sponsor), dejando claro qué debe aprobarse antes de publicar en producción.
-2. **Clasificación de confidencialidad y visibilidad:** definir desde el inicio quién puede ver qué y si el reporte contiene datos restringidos o de consumo abierto interno.
-3. **Guía de estilos y plantilla corporativa:** reducir la fricción visual para que los equipos no pierdan horas diseñando desde cero y el directorio reciba reportes consistentes.
-4. **Higiene activa de licencias:** revisar uso real de forma periódica para reasignar licencias inactivas antes de comprar nuevas.
+| Rol | Qué valida antes de publicar |
+|---|---|
+| **Especialista BI** | Modelo semántico, modo Import/DirectQuery, gateway, credenciales y RLS |
+| **Dueño de proceso** | Reglas de negocio (por ejemplo, exclusión de proyectos detenidos o abandonados) |
+| **Responsable de datos** | Clasificación de confidencialidad y visibilidad (interna vs. restringida) |
+| **Sponsor** | Aprobación del caso de uso y uso de licencias |
 
-## 2. Un solo modelo semántico multi-país en vez de copias
+Junto con eso publicamos una guía de estilos y un template corporativo base. Cuando empezar desde el template es más rápido que diseñar desde cero, la adopción sube sin tener que perseguir a nadie.
 
-Un error frecuente al escalar a varias unidades o países es duplicar el mismo archivo `.pbix` para cada región. A los pocos meses, cada copia tiene medidas DAX distintas y mantenerlas se vuelve insostenible.
+## 2. Un solo modelo multi-país con RLS y TMDL
 
-Un diseño mucho más limpio consiste en centralizar un único modelo semántico gobernado y aplicar **Row-Level Security (RLS)** según la identidad y alcance de cada usuario. Así la lógica de negocio vive en un solo lugar, se audita una vez y se actualiza con una sola publicación.
+Duplicar un archivo `.pbix` por país funciona el primer mes y se rompe al cuarto: alguien corrige una medida DAX en un país y las demás copias quedan desactualizadas.
 
-## 3. Migrar de DirectQuery a Import con TMDL
+Mantener un único modelo semántico gobernado con **Row-Level Security (RLS)** y versionarlo en **TMDL** (*Tabular Model Definition Language*) permite revisar cambios de seguridad y medidas en Git igual que cualquier otro código:
 
-Cuando un reporte nace sobre *DirectQuery* para salir rápido, suele arrastrar lentitud y carga innecesaria sobre la base de origen. Al madurar el caso de uso, pasar a modo **Import** con actualizaciones programadas (por ejemplo, cada 30 minutos o diarias según necesidad real) mejora de forma drástica la experiencia de usuario.
+```tmdl
+role 'CountryScope'
+  modelPermission: read
 
-Usar **TMDL** (*Tabular Model Definition Language*) para versionar y migrar definiciones del modelo permite trabajar los cambios con control de versiones en Git, revisar diferencias en texto plano y reducir errores manuales al consolidar versiones publicadas.
+  tablePermission 'dim_country' =
+    'dim_country'[country_code] IN
+      SELECTCOLUMNS(
+        FILTER(
+          'sec_user_country',
+          LOWER('sec_user_country'[user_email]) = LOWER(USERPRINCIPALNAME())
+        ),
+        "code", 'sec_user_country'[country_code]
+      )
+```
 
-## El equilibrio práctico
+Con esto, el mismo modelo atiende a varios países y cada actualización de negocio se publica una sola vez.
 
-Gobernar BI no consiste en producir documentos extensos que nadie lee. Consiste en hacer que el camino correcto —usar la plantilla, conectar al modelo oficial y pasar por un flujo breve de validación— sea más fácil y rápido que crear otra copia aislada en paralelo.
+## 3. Migrar de DirectQuery a Import usando TMDL
+
+Varios reportes nacen en *DirectQuery* para salir rápido y terminan lentos y cargando la base transaccional. Al pasar un modelo multi-país de DirectQuery a **Import** con actualización cada ~30 minutos (vía gateway gobernado), los tiempos de respuesta cayeron y pudimos consolidar una sola versión publicada.
+
+| Criterio | DirectQuery | Import (actualización programada) |
+|---|---|---|
+| Carga sobre la base origen | Alta (cada clic consulta el origen) | Controlada (solo en ventanas de refresh) |
+| Rendimiento visual y DAX | Dependiente de la red y del motor SQL | Rápido en memoria (VertiPaq) |
+| Frescura del dato | Tiempo real | Cada 30 min / diaria según SLA |
+| Cuándo mantenerlo | Monitoreo operativo segundo a segundo | Mayoría de portafolios y reportes ejecutivos |
+
+## El matiz honesto
+
+Migrar a Import y centralizar RLS no arregla por sí solo los datos de origen. Si el 60 % de una tabla llega sin clasificar desde la fuente, el dashboard solo hace visible ese problema más rápido. Por eso pedimos que los dueños de proceso validen la calidad de sus registros antes de presentar un reporte a gerencia.
+
+Gobernar BI sirve cuando el camino oficial —template, modelo único, TMDL en Git— toma menos trabajo que armar otra copia paralela.

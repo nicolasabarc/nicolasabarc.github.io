@@ -1,40 +1,68 @@
 ---
-title: "Power BI governance at scale: from report sprawl to governed semantic models"
-description: "Moving from duplicated dashboards and unused licenses to an adopted standard with multi-level approvals, multi-country RLS, and TMDL-based migrations."
+title: "Power BI governance at scale: single multi-country model, RLS, and TMDL"
+description: "Moving from undocumented reports and cloned regional .pbix files to a Git-versioned semantic model with DirectQuery-to-Import migration."
 lang: "en"
 translationKey: "power-bi-governance-scale"
 pubDate: 2026-12-22
 category: "architecture"
 kind: "essay"
 featured: true
-readingMinutes: 5
+readingMinutes: 6
 ---
 
-In many organizations, Power BI adoption follows a predictable arc: rapid initial enthusiasm followed by hundreds of undocumented reports, conflicting metric definitions, and paid licenses sitting idle.
+When we audited Power BI usage across multiple business units, nearly half of published reports had no description, paid licenses sat idle, and regional teams maintained cloned copies of the same dashboard. Right after a platform migration, roughly 60 % of records in one core table also showed up unclassified.
 
-The instinctive reaction is to lock everything down overnight. Yet when governance feels purely restrictive, business teams quietly route around it and go back to exporting spreadsheets.
+Locking down publishing overnight pushes teams right back to Excel exports. What worked better was making the governed path easier than the workaround across three concrete areas.
 
-## 1. Governance that enables rather than blocks
+## 1. A lightweight four-role sign-off
 
-For a BI standard to stick across dozens of publishers in different business units, it helps to build around four practical elements:
+Instead of a slow monthly review board, we split pre-production checks into short, explicit responsibilities:
 
-1. **Clear multi-level approval workflow:** separate technical validation (data model, refresh reliability, security) from business sign-off (process owner and sponsor) so teams know what is checked before production release.
-2. **Confidentiality and visibility classification:** label restricted vs. general internal datasets upfront instead of guessing after publication.
-3. **Style guide and starter template:** remove visual friction so publishers do not waste hours formatting from scratch and executives get consistent layouts.
-4. **Active license hygiene:** review actual usage regularly and reclaim inactive seats before buying additional capacity.
+| Role | What gets verified before release |
+|---|---|
+| **BI specialist** | Semantic model, Import/DirectQuery mode, gateway, credentials, and RLS |
+| **Process owner** | Business rules (such as excluding stopped or abandoned projects) |
+| **Data owner** | Confidentiality classification and audience visibility |
+| **Sponsor** | Business case alignment and license allocation |
 
-## 2. One multi-country semantic model instead of regional clones
+We paired that with a corporate style guide and starter template. Once building from the template is faster than formatting from scratch, adoption happens without policing every team.
 
-A common mistake when expanding across countries or business units is cloning the same `.pbix` file per region. Within months, DAX measures diverge across copies and maintenance becomes unmanageable.
+## 2. One multi-country model with RLS and TMDL
 
-A far cleaner pattern is publishing a single governed semantic model and enforcing **Row-Level Security (RLS)** per user scope. Business logic lives in one place, is audited once, and stays consistent across every audience.
+Cloning a `.pbix` file per country works in month one and breaks by month four: someone fixes a DAX measure in one region and the other copies quietly drift.
 
-## 3. Migrating from DirectQuery to Import using TMDL
+Keeping a single governed semantic model with **Row-Level Security (RLS)** and storing its definition in **TMDL** (*Tabular Model Definition Language*) lets teams review security and DAX changes in Git like normal code:
 
-Reports built on DirectQuery to ship quickly often end up slow and noisy against source databases. Once the use case stabilizes, shifting to **Import mode** with scheduled refreshes (such as every 30 minutes or daily depending on operational needs) dramatically improves responsiveness.
+```tmdl
+role 'CountryScope'
+  modelPermission: read
 
-Using **TMDL** (*Tabular Model Definition Language*) lets teams version semantic models in Git, inspect diffs in plain text, and consolidate published definitions without error-prone manual clicks.
+  tablePermission 'dim_country' =
+    'dim_country'[country_code] IN
+      SELECTCOLUMNS(
+        FILTER(
+          'sec_user_country',
+          LOWER('sec_user_country'[user_email]) = LOWER(USERPRINCIPALNAME())
+        ),
+        "code", 'sec_user_country'[country_code]
+      )
+```
 
-## The pragmatic balance
+One model serves every country, and business logic updates ship once.
 
-Effective BI governance is not about writing long policy PDFs nobody reads. It is about making the governed path—starting from the corporate template, connecting to the certified model, and passing a lightweight review—faster and easier than spinning up another isolated copy.
+## 3. Migrating from DirectQuery to Import with TMDL
+
+Many reports start on DirectQuery to ship quickly and end up sluggish while hammering the operational database. Moving a multi-country model from DirectQuery to **Import mode** on a ~30-minute refresh cycle (via a managed gateway) improved responsiveness and consolidated everything into one published version.
+
+| Criterion | DirectQuery | Import (scheduled refresh) |
+|---|---|---|
+| Load on source DB | High (every filter click hits source) | Controlled (refresh windows only) |
+| Visual & DAX speed | Bound by network and source SQL | Fast in-memory (VertiPaq) |
+| Data freshness | Near real-time | 30-min / daily based on SLA |
+| Best fit | Live operational monitoring | Most portfolios and executive BI |
+
+## Honest caveat
+
+Moving to Import and centralizing RLS does not clean up source data on its own. If 60 % of a table arrives unclassified from the upstream system, a faster dashboard simply exposes that gap sooner. That is why we ask process owners to sign off on source data quality before putting a new view in front of executives.
+
+BI governance sticks when the official path—template, single model, TMDL in Git—takes less work than maintaining another local copy.
