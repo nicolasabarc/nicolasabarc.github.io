@@ -45,9 +45,9 @@ export const ROUTES: Record<
 
 export const UI = {
   es: {
-    siteTitle: 'Datasapiens — Estudio de software y servicios de ingeniería de datos',
+    siteTitle: 'Datasapiens — Estudio de software, Power BI y automatización',
     siteDescription:
-      'Datasapiens SpA es un estudio independiente de software orientado a aplicaciones de salud, rendimiento humano y analítica personal, junto a servicios B2B en arquitectura de datos, MDM y Privacidad por Diseño.',
+      'Datasapiens SpA es un estudio independiente de software (casa matriz de Dakra) que además ofrece servicios B2B en desarrollo de Power BI a escala, aplicaciones y automatizaciones a medida.',
     nav: {
       products: 'Productos',
       services: 'Servicios',
@@ -62,9 +62,9 @@ export const UI = {
     themeToLight: 'Cambiar a modo claro',
     hero: {
       kicker: 'ESTUDIO DE SOFTWARE · CHILE',
-      title: 'Software propio de analítica personal y servicios de ingeniería de datos.',
+      title: 'Software propio de analítica personal, Power BI a escala y automatización.',
       lead:
-        'Datasapiens diseña y opera aplicaciones independientes de salud y rendimiento humano —como Dakra— con arquitectura offline-first y Privacidad por Diseño. En paralelo, asesoramos a equipos en datos maestros (MDM), modelos semánticos y gobierno analítico.',
+        'Datasapiens diseña y opera aplicaciones independientes de salud y rendimiento humano —como Dakra— con arquitectura offline-first y Privacidad por Diseño. En paralelo, ayudamos a empresas a construir soluciones de Power BI mantenibles y automatizar procesos operativos a medida.',
       ctaPrimary: 'Explorar productos',
       ctaSecondary: 'Servicios B2B',
     },
@@ -91,30 +91,32 @@ export const UI = {
     },
     servicesSection: {
       kicker: 'SERVICIOS B2B',
-      title: 'Ingeniería y gobierno de datos para equipos que operan en producción',
+      title: 'Power BI a escala y aplicaciones que reemplazan procesos manuales',
       lead:
-        'Acompañamiento técnico directo para empresas en Chile y Latinoamérica. Trabajamos en alcances acotados, entregables verificables y traspaso de capacidades para evitar dependencias de caja cerrada.',
+        'Dos líneas de trabajo concretas para empresas en Chile y Latinoamérica: entregables claros, código mantenible y traspaso completo para evitar cajas cerradas.',
       viewAll: 'Ver detalle de servicios',
       items: [
         {
-          tag: 'MDM',
-          title: 'Datos maestros y Golden Record',
-          body: 'Diseño e implementación de MVPs de datos maestros sobre tu plataforma actual (Databricks / arquitectura Medallion) para conciliar sistemas dispersos y retirar planillas manuales.',
+          tag: 'POWER BI A ESCALA',
+          title: 'Desarrollo y arquitectura de Power BI',
+          body: 'Modelos semánticos rápidos y ordenados que dejan atrás las copias de archivos y los reportes lentos. Incluye migración DirectQuery a Import, RLS por país o unidad de negocio, versionado con TMDL en Git y estándar visual ejecutivo.',
+          deliverables: [
+            'Modelo semántico centralizado en modo Import y DAX limpio',
+            'Seguridad por fila (RLS) multi-área o multi-país sobre un solo modelo',
+            'Versionado en Git con TMDL, gateway y actualizaciones automatizadas',
+            'Plantilla corporativa y flujo liviano de publicación',
+          ],
         },
         {
-          tag: 'BI Y SEMÁNTICA',
-          title: 'Gobierno de Power BI a escala',
-          body: 'Consolidación de modelos semánticos únicos con RLS multi-país, migración DirectQuery a Import con TMDL en Git, guía de estilos y flujos livianos de aprobación.',
-        },
-        {
-          tag: 'LEY 21.719',
-          title: 'Alistamiento técnico de Privacidad por Diseño',
-          body: 'Minimización de atributos en capas analíticas, catálogo técnico de tratamiento (RAT), control de acceso con SSO y separación de identificadores antes de octubre de 2027.',
-        },
-        {
-          tag: 'SOFTWARE',
-          title: 'Aplicaciones analíticas y automatización a medida',
-          body: 'Digitalización de procesos críticos, controles trazables y herramientas web livianas enfocadas en mantenibilidad, velocidad y cero dependencias superfluas.',
+          tag: 'APLICACIONES Y AUTOMATIZACIÓN',
+          title: 'Aplicaciones internas y flujos automatizados',
+          body: 'Digitalización de procesos operativos que hoy dependen de correos y planillas sueltas. Construimos aplicaciones web livianas y soluciones sobre Power Platform trazables, rápidas y fáciles de mantener.',
+          deliverables: [
+            'Apps internas de gestión, solicitudes, aprobaciones y evidencias',
+            'Automatización de reportes, descargas y consolidación de fuentes',
+            'Aplicaciones web / PWA a medida sin dependencias infladas',
+            'Documentación operativa y entrega de código a tu equipo',
+          ],
         },
       ],
     },
@@ -153,30 +155,30 @@ export const UI = {
         'Dakra es un producto independiente desarrollado y operado por Datasapiens SpA. Cada producto del estudio conserva su propia identidad visual funcional mientras comparte la misma base de ingeniería y privacidad.',
     },
     servicesPage: {
-      kicker: 'CONSULTORÍA E INGENIERÍA B2B',
-      title: 'Servicios técnicos de Datasapiens',
+      kicker: 'SERVICIOS B2B',
+      title: 'Power BI a escala y automatización a medida',
       lead:
-        'Trabajamos con áreas de datos, TI y gerencias que necesitan ordenar sus datos maestros, gobernar plataformas analíticas o implementar controles técnicos de privacidad sin proyectos interminables.',
+        'Ayudamos a equipos y empresas a construir soluciones de Power BI que escalan sin desordenarse y aplicaciones internas que reemplazan flujos manuales en Excel y correo.',
       howTitle: 'Forma de trabajo',
       howSteps: [
         {
           step: '01',
-          title: 'Diagnóstico acotado',
-          body: 'Revisamos fuentes reales, brechas de calidad, permisos y costos actuales para definir un alcance concreto en días, no meses.',
+          title: 'Alcance acotado',
+          body: 'Revisamos tus reportes, fuentes o procesos manuales actuales y definimos entregables concretos en días, no meses.',
         },
         {
           step: '02',
-          title: 'Primera versión gobernada en producción',
-          body: 'Construimos sobre la plataforma que ya operas (Databricks, Power BI, SQL, web) entregando código, modelos y documentación versionada.',
+          title: 'Construcción en producción',
+          body: 'Desarrollamos sobre Power BI, Power Platform o web moderna entregando modelos limpios, código versionado y pruebas reales.',
         },
         {
           step: '03',
-          title: 'Traspaso completo de capacidades',
-          body: 'Dejamos estándares, repositorios y criterio operativo en manos de tu equipo para que puedan evolucionar la solución sin depender de terceros.',
+          title: 'Traspaso completo',
+          body: 'Dejamos repositorios, plantillas y criterio operativo en manos de tu equipo para que puedan mantener y evolucionar la solución.',
         },
       ],
-      ctaTitle: '¿Tienes un desafío concreto en datos o software?',
-      ctaBody: 'Cuéntanos el contexto técnico y evaluamos si tiene sentido trabajar juntos en una fase acotada.',
+      ctaTitle: '¿Necesitas escalar Power BI o automatizar un proceso?',
+      ctaBody: 'Cuéntanos el contexto y evaluamos juntos un alcance concreto.',
       ctaButton: 'Ir a contacto',
     },
     principlesPage: {
@@ -207,14 +209,14 @@ export const UI = {
       kicker: 'CONTACTO COMERCIAL',
       title: 'Conversemos sobre tu proyecto o producto',
       lead:
-        'Escríbenos por consultas sobre Dakra, servicios B2B de arquitectura y gobierno de datos, o temas de privacidad y cumplimiento de Datasapiens SpA.',
+        'Escríbenos por consultas sobre Dakra, proyectos de Power BI a escala, aplicaciones y automatizaciones, o asuntos de privacidad de Datasapiens SpA.',
       form: {
         topicLabel: 'Motivo de consulta',
         topics: [
-          { value: 'b2b', label: 'Servicios B2B — Datos, MDM, Power BI o Privacidad' },
+          { value: 'powerbi', label: 'Servicios B2B — Desarrollo de Power BI a escala' },
+          { value: 'apps', label: 'Servicios B2B — Aplicaciones y automatizaciones' },
           { value: 'product', label: 'Productos — Dakra o alianzas de software' },
           { value: 'privacy', label: 'Privacidad, datos personales o asuntos legales' },
-          { value: 'other', label: 'Otra consulta comercial' },
         ],
         nameLabel: 'Nombre',
         namePlaceholder: 'Tu nombre completo',
@@ -255,9 +257,9 @@ export const UI = {
     },
   },
   en: {
-    siteTitle: 'Datasapiens — Software studio & data engineering services',
+    siteTitle: 'Datasapiens — Software studio, Power BI & automation',
     siteDescription:
-      'Datasapiens SpA is an independent software studio building health, training, and personal analytics applications, alongside B2B services in data architecture, MDM, and Privacy by Design.',
+      'Datasapiens SpA is an independent software studio (maker of Dakra) offering B2B services in Power BI development at scale, custom apps, and process automation.',
     nav: {
       products: 'Products',
       services: 'Services',
@@ -272,9 +274,9 @@ export const UI = {
     themeToLight: 'Switch to light mode',
     hero: {
       kicker: 'SOFTWARE STUDIO · CHILE',
-      title: 'Independent personal analytics software and enterprise data engineering.',
+      title: 'Independent personal analytics software, Power BI at scale, and automation.',
       lead:
-        'Datasapiens builds and operates independent health and human-performance applications—such as Dakra—with offline-first architecture and Privacy by Design. Alongside our products, we help B2B teams with master data (MDM), semantic models, and analytics governance.',
+        'Datasapiens builds and operates independent health and human-performance applications—such as Dakra—with offline-first architecture and Privacy by Design. Alongside our products, we help companies build scalable Power BI solutions and automate operational workflows.',
       ctaPrimary: 'Explore products',
       ctaSecondary: 'B2B services',
     },
@@ -301,30 +303,32 @@ export const UI = {
     },
     servicesSection: {
       kicker: 'B2B SERVICES',
-      title: 'Data engineering and governance for production teams',
+      title: 'Power BI at scale and custom apps that replace manual workflows',
       lead:
-        'Hands-on technical advisory for organizations across Chile and Latin America. We work in scoped engagements with verifiable deliverables and full capability handover.',
+        'Two focused service lines for teams across Chile and Latin America: concrete deliverables, maintainable code, and full handover with no vendor lock-in.',
       viewAll: 'Explore services',
       items: [
         {
-          tag: 'MDM',
-          title: 'Master data & Golden Records',
-          body: 'Design and delivery of governed MDM MVPs on your existing platform (Databricks / Medallion architecture) to reconcile fragmented systems and retire manual spreadsheets.',
+          tag: 'POWER BI AT SCALE',
+          title: 'Power BI development & semantic architecture',
+          body: 'Fast, maintainable semantic models that eliminate cloned files and sluggish dashboards. Covers DirectQuery-to-Import migration, multi-country or unit RLS, Git versioning via TMDL, and clean executive templates.',
+          deliverables: [
+            'Centralized Import-mode semantic model and clean DAX',
+            'Multi-unit or multi-country Row-Level Security (RLS) on a single model',
+            'Git version control with TMDL, gateways, and automated refreshes',
+            'Corporate report template and lightweight publishing standards',
+          ],
         },
         {
-          tag: 'BI & SEMANTICS',
-          title: 'Power BI governance at scale',
-          body: 'Single multi-country semantic models with RLS, DirectQuery-to-Import migrations versioned in Git with TMDL, style guides, and lightweight approval workflows.',
-        },
-        {
-          tag: 'LAW 21.719',
-          title: 'Technical Privacy by Design readiness',
-          body: 'Column minimization across analytics layers, living technical processing catalogs (ROPA/RAT), SSO access controls, and identifier isolation ahead of October 2027.',
-        },
-        {
-          tag: 'SOFTWARE',
-          title: 'Custom analytics apps & automation',
-          body: 'Digitizing operational controls and building lightweight web tools focused on maintainability, speed, and minimal external dependencies.',
+          tag: 'APPS & AUTOMATION',
+          title: 'Internal apps and workflow automation',
+          body: 'Digitizing operational processes that currently live in email threads and scattered spreadsheets. We build lightweight web apps and Power Platform solutions that are auditable, fast, and easy to maintain.',
+          deliverables: [
+            'Internal apps for requests, approvals, compliance controls, and evidence',
+            'Automated data consolidation, scheduled feeds, and operational alerts',
+            'Custom web / PWA tools without bloated dependencies',
+            'Clear operational handoff and full source ownership',
+          ],
         },
       ],
     },
@@ -363,30 +367,30 @@ export const UI = {
         'Dakra is an independent product built and operated by Datasapiens SpA. Each studio product keeps its own functional accent while sharing one engineering and privacy foundation.',
     },
     servicesPage: {
-      kicker: 'B2B ADVISORY & ENGINEERING',
-      title: 'Datasapiens technical services',
+      kicker: 'B2B SERVICES',
+      title: 'Power BI at scale & custom automation',
       lead:
-        'We partner with data, IT, and business leaders who need to order master data, govern analytics platforms, or implement technical privacy controls without multi-year rewrites.',
+        'We help teams build Power BI architectures that stay fast as usage grows, and internal apps that replace fragile Excel and email workflows.',
       howTitle: 'How we work',
       howSteps: [
         {
           step: '01',
-          title: 'Scoped technical assessment',
-          body: 'We review real source systems, quality gaps, permissions, and current costs to lock a concrete plan in days rather than months.',
+          title: 'Clear scope',
+          body: 'We review your current reports, sources, or manual workflows and agree on concrete deliverables in days rather than months.',
         },
         {
           step: '02',
-          title: 'Governed first version in production',
-          body: 'We build on the stack you already run (Databricks, Power BI, SQL, web), shipping versioned code, models, and concise documentation.',
+          title: 'Production build',
+          body: 'We build on Power BI, Power Platform, or modern web standards, shipping clean models, versioned code, and real testing.',
         },
         {
           step: '03',
-          title: 'Full capability handover',
-          body: 'Standards, repositories, and operational playbooks stay with your internal team so you never depend on a black-box vendor.',
+          title: 'Full handover',
+          body: 'Repositories, templates, and operating standards stay with your team so you can maintain and extend the solution independently.',
         },
       ],
-      ctaTitle: 'Have a concrete data or software challenge?',
-      ctaBody: 'Share the technical context and we will evaluate whether a scoped engagement makes sense.',
+      ctaTitle: 'Need to scale Power BI or automate a workflow?',
+      ctaBody: 'Share your context and we will evaluate a concrete, scoped engagement.',
       ctaButton: 'Go to contact',
     },
     principlesPage: {
@@ -417,14 +421,14 @@ export const UI = {
       kicker: 'COMMERCIAL CONTACT',
       title: 'Get in touch about a product or project',
       lead:
-        'Reach out regarding Dakra, B2B data architecture and governance services, or privacy and legal inquiries for Datasapiens SpA.',
+        'Reach out regarding Dakra, Power BI at scale, custom apps and automation, or privacy inquiries for Datasapiens SpA.',
       form: {
         topicLabel: 'Inquiry topic',
         topics: [
-          { value: 'b2b', label: 'B2B Services — Data, MDM, Power BI, or Privacy' },
+          { value: 'powerbi', label: 'B2B Services — Power BI development at scale' },
+          { value: 'apps', label: 'B2B Services — Custom apps & automation' },
           { value: 'product', label: 'Products — Dakra or software partnerships' },
           { value: 'privacy', label: 'Privacy, personal data, or legal matters' },
-          { value: 'other', label: 'Other commercial inquiry' },
         ],
         nameLabel: 'Name',
         namePlaceholder: 'Your full name',

@@ -33,7 +33,14 @@ const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
               <span class="badge">{svc.tag}</span>
             </div>
             <h2 class="heading-md">{svc.title}</h2>
-            <p class="lead" style="font-size: 14px;">{svc.body}</p>
+            <p class="lead" style="font-size: 14px; margin-bottom: var(--space-md);">{svc.body}</p>
+            <div class="prose" style="font-size: 14px;">
+              <ul style="margin-bottom: 0;">
+                {svc.deliverables.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
       </div>
