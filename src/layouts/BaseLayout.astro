@@ -49,7 +49,8 @@ const defaultPersonJsonLd = {
 };
 
 const schemaData = jsonLd ?? defaultPersonJsonLd;
-const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+const cfAnalyticsToken =
+  import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? 'e3502498e03340e9bf1c9992786001fd';
 ---
 
 <!doctype html>
@@ -69,6 +70,7 @@ const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
     </script>
 
     <title>{pageTitle}</title>
+    <meta name="google-site-verification" content="6Uxzx0JoxRrnrIlKONBXXyS1DGM8UUUznhSqWW4bTx4" />
     <meta name="description" content={pageDescription} />
     <meta name="author" content={SITE.author} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

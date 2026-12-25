@@ -3,7 +3,7 @@ export type Lang = 'es' | 'en';
 export const SITE = {
   author: 'Nicolás Abarca',
   url: 'https://nicolasabarc.github.io',
-  linkedin: 'https://www.linkedin.com/in/nicolasabarc/',
+  linkedin: 'https://www.linkedin.com/in/nicolasabarca/',
   github: 'https://github.com/nicolasabarc',
 } as const;
 
