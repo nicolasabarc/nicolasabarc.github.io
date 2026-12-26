@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.solutionsPage.title}
+  description={t.solutionsPage.lead}
+  canonicalPath={routes.solutions}
+  alternateUrl={altRoutes.solutions}
+  currentSection="solutions"
+>
+  <section class="section">
+    <div class="container">
+      <p class="kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>{t.solutionsPage.kicker}</span>
+      </p>
+      <h1 class="display-lg">{t.solutionsPage.title}</h1>
+      <p class="lead" style="margin-block-end: var(--space-2xl);">{t.solutionsPage.lead}</p>
+
+      <div class="stack-md">
+        {t.solutionsPage.verticals.map((v) => (
+          <article class={v.id === 'dakra' ? 'card card-lg card-dakra' : 'card card-lg'}>
+            <div class="card-meta">
+              <span class={v.id === 'dakra' ? 'badge badge-dakra' : v.id === 'finance' ? 'badge badge-signal' : 'badge'}>
+                <span class={v.id === 'dakra' ? 'dot dot-dakra' : v.id === 'finance' ? 'dot dot-amber' : 'dot dot-cobalt'} aria-hidden="true"></span>
+                {v.badge}
+              </span>
+            </div>
+            <h2 class="heading-lg">{v.title}</h2>
+            <p class="lead" style="margin-block-end: var(--space-lg); font-size: 0.98rem;">{v.summary}</p>
+
+            <div class="prose" style="font-size: 0.94rem;">
+              <ul style="margin-block-end: 0;">
+                {v.howBuilt.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="actions" style="margin-block-start: var(--space-lg);">
+              <a
+                class={v.external ? 'btn btn-primary' : 'btn btn-secondary'}
+                href={v.ctaHref}
+                target={v.external ? '_blank' : undefined}
+                rel={v.external ? 'noopener noreferrer' : undefined}
+              >
+                {v.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

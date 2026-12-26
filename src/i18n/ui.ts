@@ -4,7 +4,8 @@ export const SITE = {
   brand: 'Datasapiens',
   wordmark: 'DATASAPIENS',
   legalName: 'Datasapiens SpA',
-  url: 'https://nicolasabarc.github.io',
+  founder: 'Nicolás Abarca',
+  url: import.meta.env.SITE ?? 'https://nicolasabarc.github.io',
   dakraUrl: 'https://dakra.app',
   github: 'https://github.com/nicolasabarc',
   lastLegalUpdateEs: '25 de diciembre de 2026',
@@ -15,9 +16,8 @@ export const ROUTES: Record<
   Lang,
   {
     home: string;
-    products: string;
-    services: string;
-    principles: string;
+    solutions: string;
+    studio: string;
     privacy: string;
     terms: string;
     contact: string;
@@ -25,18 +25,16 @@ export const ROUTES: Record<
 > = {
   es: {
     home: '/es/',
-    products: '/es/productos/',
-    services: '/es/servicios/',
-    principles: '/es/principios/',
+    solutions: '/es/soluciones/',
+    studio: '/es/estudio/',
     privacy: '/es/privacidad/',
     terms: '/es/terminos/',
     contact: '/es/contacto/',
   },
   en: {
     home: '/en/',
-    products: '/en/products/',
-    services: '/en/services/',
-    principles: '/en/principles/',
+    solutions: '/en/solutions/',
+    studio: '/en/studio/',
     privacy: '/en/privacy/',
     terms: '/en/terms/',
     contact: '/en/contact/',
@@ -45,13 +43,12 @@ export const ROUTES: Record<
 
 export const UI = {
   es: {
-    siteTitle: 'Datasapiens — Estudio de software, Power BI y automatización',
+    siteTitle: 'Datasapiens — Estudio de soluciones basadas en datos',
     siteDescription:
-      'Datasapiens SpA es un estudio independiente de software (casa matriz de Dakra) que además ofrece servicios B2B en desarrollo de Power BI a escala, aplicaciones y automatizaciones a medida.',
+      'Datasapiens SpA diseña y opera productos digitales y soluciones basadas en datos en salud, finanzas personales y sistemas de decisión, fundado por Nicolás Abarca.',
     nav: {
-      products: 'Productos',
-      services: 'Servicios',
-      principles: 'Principios',
+      solutions: 'Soluciones',
+      studio: 'Estudio',
       privacy: 'Privacidad',
       contact: 'Contacto',
     },
@@ -61,209 +58,266 @@ export const UI = {
     themeToDark: 'Cambiar a modo oscuro',
     themeToLight: 'Cambiar a modo claro',
     hero: {
-      kicker: 'ESTUDIO DE SOFTWARE · CHILE',
-      title: 'Software propio de analítica personal, Power BI a escala y automatización.',
+      kicker: 'ESTUDIO DE DATOS Y SOFTWARE · CHILE',
+      title: 'Soluciones basadas en datos diseñadas para decidir con claridad.',
       lead:
-        'Datasapiens diseña y opera aplicaciones independientes de salud y rendimiento humano —como Dakra— con arquitectura offline-first y Privacidad por Diseño. En paralelo, ayudamos a empresas a construir soluciones de Power BI mantenibles y automatizar procesos operativos a medida.',
-      ctaPrimary: 'Explorar productos',
-      ctaSecondary: 'Servicios B2B',
+        'Datasapiens es un estudio independiente fundado por Nicolás Abarca. Transformamos datos dispersos —salud, finanzas personales y flujos de decisión— en software propio, rápido y privado.',
+      ctaPrimary: 'Explorar soluciones',
+      ctaSecondary: 'Conocer el estudio',
     },
-    productsSection: {
-      kicker: 'PORTAFOLIO DE PRODUCTOS',
-      title: 'Aplicaciones desarrolladas y operadas por Datasapiens',
-      viewAll: 'Ver ficha de productos',
+    console: {
+      label: 'VERTICALES ACTIVAS',
+      tabs: [
+        {
+          id: 'health',
+          label: 'Salud · Dakra',
+          badge: 'En producción · dakra.app',
+          title: 'Entrenamiento híbrido y analítica biométrica',
+          summary:
+            'Registro ágil de pesas rusas, calistenia y cardio con mapa muscular semanal determinístico y operación offline-first.',
+          metrics: [
+            { label: 'Operación', value: 'Offline-first' },
+            { label: 'Modelo', value: 'Determinístico' },
+            { label: 'Datos', value: 'Local + Export' },
+          ],
+        },
+        {
+          id: 'finance',
+          label: 'Finanzas',
+          badge: 'Laboratorio activo',
+          title: 'Control patrimonial y proyecciones financieras',
+          summary:
+            'Consolidación de ingresos, gastos, inversiones y escenarios futuros en interfaces limpias sin ceder tus datos a terceros.',
+          metrics: [
+            { label: 'Enfoque', value: 'Flujo + Patrimonio' },
+            { label: 'Cálculo', value: 'Reglas claras' },
+            { label: 'Privacidad', value: 'Cero venta' },
+          ],
+        },
+        {
+          id: 'systems',
+          label: 'Sistemas',
+          badge: 'Soluciones a medida',
+          title: 'Sistemas de decisión y automatización',
+          summary:
+            'Herramientas livianas, ingesta automatizada y productos digitales construidos sobre datos verificables y estándares web abiertos.',
+          metrics: [
+            { label: 'Arquitectura', value: 'Web + Edge' },
+            { label: 'Dependencias', value: 'Mínimas' },
+            { label: 'Propiedad', value: '100 % código' },
+          ],
+        },
+      ],
+    },
+    bento: {
+      kicker: 'PORTAFOLIO Y LABORATORIO',
+      title: 'Qué construye Datasapiens',
+      viewAll: 'Ver arquitectura y detalle',
       dakra: {
         status: 'En producción',
-        name: 'Dakra',
-        byline: 'by Datasapiens',
-        tags: ['PWA', 'Offline-first', 'Privacidad local'],
-        summary:
-          'Aplicación de registro de entrenamiento de fuerza, planificación de rutinas y analítica de progresión. Diseñada para funcionar sin fricción incluso sin conexión y con control total de los datos por parte del usuario.',
+        title: 'Dakra by Datasapiens',
+        body:
+          'Aplicación de entrenamiento híbrido y analítica de progresión. Diseñada para registrar en segundos entre series, analizar estímulo semanal por grupo muscular y mantener tus datos siempre bajo tu control.',
         cta: 'Abrir dakra.app',
+        previewTitle: 'Estímulo semanal por grupo (muestra)',
+        bars: [
+          { name: 'Empuje', pct: 82, val: '9 sets' },
+          { name: 'Tracción', pct: 90, val: '10 sets' },
+          { name: 'Pierna', pct: 74, val: '8 sets' },
+          { name: 'Core / Z2', pct: 65, val: '7 sets' },
+        ],
+        tags: ['PWA', 'Offline-first', 'Mapa muscular'],
       },
-      lab: {
-        status: 'En desarrollo',
-        name: 'Próximas utilidades de analítica personal',
-        summary:
-          'Evaluamos y prototipamos herramientas enfocadas en salud, hábitos y medición personal con el mismo estándar técnico: cero seguimiento invasivo, exportación abierta y rendimiento nativo.',
-        cta: 'Proponer una colaboración',
+      finance: {
+        status: 'Laboratorio',
+        title: 'Analítica y finanzas personales',
+        body:
+          'Motores propios para consolidar cuentas, proyectar flujo de caja y visualizar patrimonio con reglas transparentes y resguardo local.',
+        previewTitle: 'Proyección de tasa de ahorro (muestra)',
+        bars: [
+          { lbl: 'Jul', h: 48, accent: false },
+          { lbl: 'Ago', h: 58, accent: false },
+          { lbl: 'Sep', h: 52, accent: false },
+          { lbl: 'Oct', h: 70, accent: false },
+          { lbl: 'Nov', h: 78, accent: false },
+          { lbl: 'Dic', h: 88, accent: true },
+        ],
+      },
+      systems: {
+        status: 'Sistemas y producto',
+        title: 'Sistemas de decisión y automatización',
+        body:
+          'Flujos de ingesta, curación de información y aplicaciones web a medida que reemplazan hojas sueltas y decisiones a ciegas.',
+        nodes: ['Fuentes reales', 'Modelo limpio', 'Decisión clara'],
+      },
+      craft: {
+        status: 'Estándar técnico',
+        title: 'Cómo construimos cada solución',
+        items: [
+          {
+            label: '01 · Privacidad real',
+            text: 'Recolección mínima desde el esquema inicial, operación local cuando corresponde y cero cookies publicitarias.',
+          },
+          {
+            label: '02 · Lógica determinística primero',
+            text: 'Reglas explícitas y trazables antes que cajas negras; la IA entra solo donde aporta valor medible.',
+          },
+          {
+            label: '03 · Interfaz instrumental',
+            text: 'Velocidad instantánea, contraste WCAG AA/AAA y diseño sobrio pensado para uso diario, no para capturas promocionales.',
+          },
+        ],
       },
     },
-    servicesSection: {
-      kicker: 'SERVICIOS B2B',
-      title: 'Power BI a escala y aplicaciones que reemplazan procesos manuales',
+    founderBand: {
+      kicker: 'DETRÁS DE DATASAPIENS',
+      title: 'Un estudio liderado por quien diseña y escribe el código.',
+      body:
+        'Soy Nicolás Abarca, fundador de Datasapiens SpA. Construyo software propio y soluciones basadas en datos porque la mayoría de las herramientas cotidianas fallan en dos frentes: esconden cómo calculan sus números o monetizan la privacidad de quien las usa. Datasapiens nace para hacer exactamente lo contrario.',
+      ctaPrimary: 'Conocer el estudio',
+      ctaSecondary: 'Iniciar conversación',
+      facts: [
+        { label: 'Fundador', value: 'Nicolás Abarca' },
+        { label: 'Base', value: 'Santiago, Chile' },
+        { label: 'Foco', value: 'Productos y sistemas de datos' },
+      ],
+    },
+    solutionsPage: {
+      kicker: 'SOLUCIONES BASADAS EN DATOS',
+      title: 'Tres frentes de trabajo, un mismo estándar de ingeniería',
       lead:
-        'Dos líneas de trabajo concretas para empresas en Chile y Latinoamérica: entregables claros, código mantenible y traspaso completo para evitar cajas cerradas.',
-      viewAll: 'Ver detalle de servicios',
-      items: [
+        'Cada producto o proyecto de Datasapiens comparte tres reglas: datos verificables, privacidad desde el diseño y arquitectura simple de mantener.',
+      verticals: [
         {
-          tag: 'POWER BI A ESCALA',
-          title: 'Desarrollo y arquitectura de Power BI',
-          body: 'Modelos semánticos rápidos y ordenados que dejan atrás las copias de archivos y los reportes lentos. Incluye migración DirectQuery a Import, RLS por país o unidad de negocio, versionado con TMDL en Git y estándar visual ejecutivo.',
-          deliverables: [
-            'Modelo semántico centralizado en modo Import y DAX limpio',
-            'Seguridad por fila (RLS) multi-área o multi-país sobre un solo modelo',
-            'Versionado en Git con TMDL, gateway y actualizaciones automatizadas',
-            'Plantilla corporativa y flujo liviano de publicación',
+          id: 'dakra',
+          badge: 'En producción · Salud y rendimiento',
+          title: 'Dakra — Entrenamiento híbrido y analítica de progresión',
+          summary:
+            'Nuestro producto insignia en producción (dakra.app). Reúne registro de fuerza con pesas rusas, calistenia, circuitos y acondicionamiento cardiovascular en una PWA rápida y offline-first.',
+          howBuilt: [
+            'Motor determinístico de volumen semanal por grupo muscular y detección de sobrecarga.',
+            'Persistencia local instantánea con sincronización opcional y exportación abierta de datos.',
+            'Sistema visual de alto contraste (Alabastro / Carbón Mate + Menta técnico) optimizado para uso en movimiento.',
           ],
+          ctaLabel: 'Visitar dakra.app',
+          ctaHref: 'https://dakra.app',
+          external: true,
         },
         {
-          tag: 'APLICACIONES Y AUTOMATIZACIÓN',
-          title: 'Aplicaciones internas y flujos automatizados',
-          body: 'Digitalización de procesos operativos que hoy dependen de correos y planillas sueltas. Construimos aplicaciones web livianas y soluciones sobre Power Platform trazables, rápidas y fáciles de mantener.',
-          deliverables: [
-            'Apps internas de gestión, solicitudes, aprobaciones y evidencias',
-            'Automatización de reportes, descargas y consolidación de fuentes',
-            'Aplicaciones web / PWA a medida sin dependencias infladas',
-            'Documentación operativa y entrega de código a tu equipo',
+          id: 'finance',
+          badge: 'Laboratorio · Finanzas personales',
+          title: 'Analítica financiera y visibilidad patrimonial',
+          summary:
+            'Sistemas personales de consolidación de transacciones, seguimiento de patrimonio y proyecciones de ahorro diseñados para dar claridad mensual sin exponer información bancaria a redes publicitarias.',
+          howBuilt: [
+            'Normalización de múltiples fuentes de movimientos y cuentas en un modelo único reproducible.',
+            'Escenarios proyectados con fórmulas transparentes y separación clara entre flujo operativo e inversión.',
+            'Respaldo automatizado bajo control del usuario y cero dependencias de plataformas cerradas.',
           ],
+          ctaLabel: 'Consultar sobre esta vertical',
+          ctaHref: '/es/contacto/',
+          external: false,
+        },
+        {
+          id: 'systems',
+          badge: 'Estudio · Sistemas y software a medida',
+          title: 'Sistemas de decisión, automatización y productos de datos',
+          summary:
+            'Diseñamos herramientas web, dashboards interactivos y pipelines livianos para transformar datos heterogéneos en productos utilizables por personas y equipos.',
+          howBuilt: [
+            'Arquitecturas web rápidas (estático + Edge Workers) con costo operativo cercano a cero.',
+            'Automatización de ingesta y síntesis de información con controles explícitos de calidad.',
+            'Entrega completa de código fuente y criterios de operación sin cajas cerradas.',
+          ],
+          ctaLabel: 'Conversar un proyecto',
+          ctaHref: '/es/contacto/',
+          external: false,
         },
       ],
     },
-    principlesSection: {
-      kicker: 'PRINCIPIOS DE INGENIERÍA',
-      title: 'Cómo construimos software y sistemas de datos',
-      viewAll: 'Leer principios completos',
-      items: [
-        {
-          title: 'Privacidad por diseño',
-          body: 'Minimizamos los datos recolectados desde el esquema inicial. Sin cookies publicitarias, sin venta de perfiles y con exportación clara para el usuario.',
-        },
-        {
-          title: 'Software propio y mantenible',
-          body: 'Preferimos estándares web, SQL limpio, control de versiones y entregas incrementales por sobre arquitecturas sobredimensionadas.',
-        },
-        {
-          title: 'Datos verificables',
-          body: 'Cada métrica, tabla maestra o reporte tiene dueño, reglas explícitas y trazabilidad desde su fuente hasta el consumo final.',
-        },
-      ],
-    },
-    productsPage: {
-      kicker: 'PORTAFOLIO',
-      title: 'Productos de Datasapiens',
+    studioPage: {
+      kicker: 'ESTUDIO Y FUNDADOR',
+      title: 'Por qué existe Datasapiens',
       lead:
-        'Datasapiens actúa como casa matriz y sello de ingeniería detrás de aplicaciones independientes de salud, entrenamiento y analítica personal.',
-      dakraDetailTitle: 'Dakra by Datasapiens',
-      dakraHighlights: [
-        'Registro rápido de sesiones, series, cargas y progresión histórica con foco en entrenamiento de fuerza.',
-        'Arquitectura offline-first: los datos se guardan y operan localmente con respaldo controlado por el usuario.',
-        'Interfaz sobria y rápida, diseñada para uso real en gimnasio sin distracciones ni anuncios.',
-        'Respaldo técnico, legal y de privacidad bajo estándares de Datasapiens SpA.',
-      ],
-      dakraNote:
-        'Dakra es un producto independiente desarrollado y operado por Datasapiens SpA. Cada producto del estudio conserva su propia identidad visual funcional mientras comparte la misma base de ingeniería y privacidad.',
-    },
-    servicesPage: {
-      kicker: 'SERVICIOS B2B',
-      title: 'Power BI a escala y automatización a medida',
-      lead:
-        'Ayudamos a equipos y empresas a construir soluciones de Power BI que escalan sin desordenarse y aplicaciones internas que reemplazan flujos manuales en Excel y correo.',
-      howTitle: 'Forma de trabajo',
-      howSteps: [
-        {
-          step: '01',
-          title: 'Alcance acotado',
-          body: 'Revisamos tus reportes, fuentes o procesos manuales actuales y definimos entregables concretos en días, no meses.',
-        },
-        {
-          step: '02',
-          title: 'Construcción en producción',
-          body: 'Desarrollamos sobre Power BI, Power Platform o web moderna entregando modelos limpios, código versionado y pruebas reales.',
-        },
-        {
-          step: '03',
-          title: 'Traspaso completo',
-          body: 'Dejamos repositorios, plantillas y criterio operativo en manos de tu equipo para que puedan mantener y evolucionar la solución.',
-        },
-      ],
-      ctaTitle: '¿Necesitas escalar Power BI o automatizar un proceso?',
-      ctaBody: 'Cuéntanos el contexto y evaluamos juntos un alcance concreto.',
-      ctaButton: 'Ir a contacto',
-    },
-    principlesPage: {
-      kicker: 'ESTÁNDAR TÉCNICO',
-      title: 'Principios de Datasapiens',
-      lead:
-        'Los criterios de ingeniería y producto que aplicamos tanto en nuestras aplicaciones propias como en servicios B2B.',
+        'Datasapiens SpA es un estudio independiente fundado por Nicolás Abarca en Chile para diseñar productos y soluciones donde los datos sirven a las personas y no al revés.',
       sections: [
         {
-          title: '1. Claridad y evidencia sobre promesas vacías',
-          body: 'Evitamos jerga inflada y demostraciones desconectadas de la operación. Cada diseño parte del problema concreto, reconoce sus límites y se valida con datos reales.',
+          title: 'El punto de partida',
+          body: 'Durante años vimos el mismo patrón en aplicaciones de salud, finanzas y productividad: interfaces recargadas, métricas opacas y modelos de negocio basados en acumular datos personales sin transparencia. Datasapiens nace como respuesta práctica: construir herramientas limpias, determinísticas y auditablemente privadas.',
         },
         {
-          title: '2. Privacidad por diseño como requisito base',
-          body: 'Recolectamos solo los datos estrictamente necesarios. En productos propios priorizamos operación local y control del usuario; en entornos B2B aplicamos listas blancas de columnas, llaves subrogadas y control de acceso por mínimo privilegio.',
+          title: 'Marca personal y respaldo de estudio',
+          body: 'Detrás de Datasapiens no hay capas comerciales desconectadas de la ejecución. Nicolás Abarca diseña la arquitectura, los modelos de datos y la experiencia de usuario de cada lanzamiento —desde Dakra hasta prototipos privados de finanzas y sistemas de decisión— manteniendo un criterio técnico consistente en todo el portafolio.',
         },
         {
-          title: '3. Simplicidad operativa y cero cajas cerradas',
-          body: 'Una arquitectura útil es la que el equipo puede entender, auditar y mantener seis meses después. Priorizamos estándares abiertos, código limpio y documentación breve que realmente se usa.',
-        },
-        {
-          title: '4. Iteración pragmática',
-          body: 'Preferimos poner en producción una primera versión acotada y medible antes que diseñar durante un año un sistema ideal que nunca llega a los usuarios.',
+          title: 'Principios no negociables',
+          bullets: [
+            'Privacidad por diseño: menos datos recolectados significa menos riesgo y más confianza.',
+            'Lógica clara y evidencia: cada indicador muestra cómo se calcula y qué límites tiene.',
+            'Rendimiento como respeto al usuario: sitios y apps livianas, accesibles y utilizables incluso con mala señal.',
+            'Independencia tecnológica: estándares abiertos, código legible y exportación sin candados.',
+          ],
         },
       ],
     },
     contactPage: {
-      kicker: 'CONTACTO COMERCIAL',
-      title: 'Conversemos sobre tu proyecto o producto',
+      kicker: 'CONTACTO',
+      title: 'Conversemos sobre un producto, alianza o proyecto de datos',
       lead:
-        'Escríbenos por consultas sobre Dakra, proyectos de Power BI a escala, aplicaciones y automatizaciones, o asuntos de privacidad de Datasapiens SpA.',
+        'Si quieres comentar algo sobre Dakra, explorar una solución basada en datos o contactarte por temas legales/privacidad de Datasapiens SpA, prepara tu mensaje aquí.',
       form: {
-        topicLabel: 'Motivo de consulta',
+        topicLabel: 'Motivo',
         topics: [
-          { value: 'powerbi', label: 'Servicios B2B — Desarrollo de Power BI a escala' },
-          { value: 'apps', label: 'Servicios B2B — Aplicaciones y automatizaciones' },
-          { value: 'product', label: 'Productos — Dakra o alianzas de software' },
-          { value: 'privacy', label: 'Privacidad, datos personales o asuntos legales' },
+          { value: 'solution', label: 'Proyecto o solución basada en datos' },
+          { value: 'dakra', label: 'Dakra — feedback o alianza' },
+          { value: 'collab', label: 'Colaboración con el estudio / fundador' },
+          { value: 'privacy', label: 'Privacidad o asuntos legales (Datasapiens SpA)' },
         ],
         nameLabel: 'Nombre',
-        namePlaceholder: 'Tu nombre completo',
-        orgLabel: 'Organización (opcional)',
-        orgPlaceholder: 'Empresa o equipo',
+        namePlaceholder: 'Tu nombre',
+        orgLabel: 'Organización o proyecto (opcional)',
+        orgPlaceholder: 'Empresa, equipo o proyecto',
         emailLabel: 'Correo electrónico',
-        emailPlaceholder: 'nombre@empresa.com',
-        messageLabel: 'Contexto breve',
-        messagePlaceholder: 'Cuéntanos qué problema quieres resolver, el stack actual y el plazo estimado.',
-        submitBtn: 'Preparar solicitud',
-        copyBtn: 'Copiar resumen para enviar',
-        copiedMsg: 'Resumen copiado. Puedes enviarlo por tu canal preferido o pegarlo al coordinar una reunión.',
+        emailPlaceholder: 'nombre@dominio.com',
+        messageLabel: 'Contexto',
+        messagePlaceholder: 'Cuéntanos qué estás construyendo o qué problema de datos quieres resolver.',
+        submitBtn: 'Generar mensaje listo',
+        copyBtn: 'Copiar mensaje',
+        copiedMsg: 'Mensaje copiado al portapapeles.',
         channelNote:
-          'Nota operativa: este sitio es 100 % estático y no almacena tus datos en servidores de terceros. El formulario genera un resumen estructurado local listo para copiar y enviar cuando habilitemos el buzón corporativo directo de Datasapiens SpA.',
+          'Este sitio opera en estático sin almacenar tus datos en formularios de terceros. Al migrar al dominio propio en Cloudflare Pages se activará el envío directo al buzón corporativo de Datasapiens SpA.',
       },
     },
     privacyPage: {
       kicker: 'DOCUMENTO LEGAL · DATASAPIENS SPA',
       title: 'Política de privacidad',
       summary:
-        'Resumen ejecutivo: este sitio institucional de Datasapiens SpA no utiliza cookies de rastreo publicitario, no vende datos personales y mide visitas únicamente con analítica agregada sin cookies (Cloudflare Web Analytics).',
+        'Resumen ejecutivo: este sitio de Datasapiens SpA no instala cookies de rastreo ni publicidad, no vende datos personales y mide visitas únicamente de forma agregada sin cookies mediante Cloudflare Web Analytics.',
       updatedLabel: 'Última actualización',
     },
     termsPage: {
       kicker: 'DOCUMENTO LEGAL · DATASAPIENS SPA',
       title: 'Términos de servicio',
       summary:
-        'Resumen ejecutivo: este sitio presenta información institucional y comercial de Datasapiens SpA y sus productos. Los servicios B2B y las aplicaciones del estudio (como Dakra) se rigen por sus contratos y términos específicos.',
+        'Resumen ejecutivo: este sitio presenta el estudio, portafolio y soluciones de Datasapiens SpA. Cada aplicación en producción (como Dakra en dakra.app) y cada proyecto específico se rigen por sus propios términos.',
       updatedLabel: 'Última actualización',
     },
     footer: {
-      legal: 'Datasapiens SpA · Estudio independiente de software e ingeniería de datos.',
-      products: 'Productos',
-      services: 'Servicios',
+      legal: 'Datasapiens SpA · Fundado por Nicolás Abarca.',
+      solutions: 'Soluciones',
+      studio: 'Estudio',
       privacy: 'Privacidad',
       terms: 'Términos',
       contact: 'Contacto',
     },
   },
   en: {
-    siteTitle: 'Datasapiens — Software studio, Power BI & automation',
+    siteTitle: 'Datasapiens — Independent data-driven software studio',
     siteDescription:
-      'Datasapiens SpA is an independent software studio (maker of Dakra) offering B2B services in Power BI development at scale, custom apps, and process automation.',
+      'Datasapiens SpA builds independent software products and data-driven solutions across health, personal finance, and decision systems—founded by Nicolás Abarca.',
     nav: {
-      products: 'Products',
-      services: 'Services',
-      principles: 'Principles',
+      solutions: 'Solutions',
+      studio: 'Studio',
       privacy: 'Privacy',
       contact: 'Contact',
     },
@@ -273,196 +327,254 @@ export const UI = {
     themeToDark: 'Switch to dark mode',
     themeToLight: 'Switch to light mode',
     hero: {
-      kicker: 'SOFTWARE STUDIO · CHILE',
-      title: 'Independent personal analytics software, Power BI at scale, and automation.',
+      kicker: 'DATA & SOFTWARE STUDIO · CHILE',
+      title: 'Data-driven solutions designed for clear decisions.',
       lead:
-        'Datasapiens builds and operates independent health and human-performance applications—such as Dakra—with offline-first architecture and Privacy by Design. Alongside our products, we help companies build scalable Power BI solutions and automate operational workflows.',
-      ctaPrimary: 'Explore products',
-      ctaSecondary: 'B2B services',
+        'Datasapiens is an independent studio founded by Nicolás Abarca. We turn fragmented data—across health, personal finance, and decision workflows—into fast, private software.',
+      ctaPrimary: 'Explore solutions',
+      ctaSecondary: 'About the studio',
     },
-    productsSection: {
-      kicker: 'PRODUCT PORTFOLIO',
-      title: 'Applications built and operated by Datasapiens',
-      viewAll: 'View product details',
+    console: {
+      label: 'ACTIVE VERTICALS',
+      tabs: [
+        {
+          id: 'health',
+          label: 'Health · Dakra',
+          badge: 'Live · dakra.app',
+          title: 'Hybrid training & biometric analytics',
+          summary:
+            'Fast logging for kettlebells, calisthenics, and conditioning with a deterministic weekly muscle-load map and offline-first storage.',
+          metrics: [
+            { label: 'Runtime', value: 'Offline-first' },
+            { label: 'Engine', value: 'Deterministic' },
+            { label: 'Data', value: 'Local + Export' },
+          ],
+        },
+        {
+          id: 'finance',
+          label: 'Finance',
+          badge: 'Active lab',
+          title: 'Personal finance & net-worth clarity',
+          summary:
+            'Consolidating cash flow, accounts, and forward projections into calm interfaces without handing personal financial history to ad networks.',
+          metrics: [
+            { label: 'Scope', value: 'Cash + Assets' },
+            { label: 'Logic', value: 'Explicit rules' },
+            { label: 'Privacy', value: 'Zero resale' },
+          ],
+        },
+        {
+          id: 'systems',
+          label: 'Systems',
+          badge: 'Custom builds',
+          title: 'Decision systems & automation',
+          summary:
+            'Lightweight web tools, automated ingestion pipelines, and custom data products built on open standards and verifiable models.',
+          metrics: [
+            { label: 'Stack', value: 'Web + Edge' },
+            { label: 'Overhead', value: 'Minimal' },
+            { label: 'Ownership', value: '100 % code' },
+          ],
+        },
+      ],
+    },
+    bento: {
+      kicker: 'PORTFOLIO & LAB',
+      title: 'What Datasapiens builds',
+      viewAll: 'View architecture & details',
       dakra: {
         status: 'Live',
-        name: 'Dakra',
-        byline: 'by Datasapiens',
-        tags: ['PWA', 'Offline-first', 'Local privacy'],
-        summary:
-          'Strength training log, routine planning, and progression analytics app. Built to work reliably offline with full user ownership of training data.',
+        title: 'Dakra by Datasapiens',
+        body:
+          'Hybrid training log and progression analytics app. Built to log sets in seconds between rounds, visualize weekly muscle stimulus, and keep user data private and portable.',
         cta: 'Open dakra.app',
+        previewTitle: 'Weekly muscle stimulus (sample)',
+        bars: [
+          { name: 'Push', pct: 82, val: '9 sets' },
+          { name: 'Pull', pct: 90, val: '10 sets' },
+          { name: 'Legs', pct: 74, val: '8 sets' },
+          { name: 'Core / Z2', pct: 65, val: '7 sets' },
+        ],
+        tags: ['PWA', 'Offline-first', 'Muscle map'],
       },
-      lab: {
-        status: 'In development',
-        name: 'Upcoming personal analytics tools',
-        summary:
-          'We prototype focused utilities for health, habits, and personal measurement under the same engineering bar: zero invasive tracking, open export, and fast native feel.',
-        cta: 'Discuss a collaboration',
+      finance: {
+        status: 'Lab',
+        title: 'Personal finance analytics',
+        body:
+          'Custom engines to unify accounts, forecast cash flow, and track net worth with transparent formulas and local-first ownership.',
+        previewTitle: 'Savings-rate projection (sample)',
+        bars: [
+          { lbl: 'Jul', h: 48, accent: false },
+          { lbl: 'Aug', h: 58, accent: false },
+          { lbl: 'Sep', h: 52, accent: false },
+          { lbl: 'Oct', h: 70, accent: false },
+          { lbl: 'Nov', h: 78, accent: false },
+          { lbl: 'Dec', h: 88, accent: true },
+        ],
+      },
+      systems: {
+        status: 'Systems & product',
+        title: 'Decision systems & automation',
+        body:
+          'Ingestion workflows, knowledge systems, and tailored web apps that replace fragile spreadsheets and guesswork.',
+        nodes: ['Real sources', 'Clean model', 'Clear action'],
+      },
+      craft: {
+        status: 'Engineering bar',
+        title: 'How we build every solution',
+        items: [
+          {
+            label: '01 · Real privacy',
+            text: 'Minimal collection from the first schema, local-first operation wherever possible, and zero ad-tracking cookies.',
+          },
+          {
+            label: '02 · Deterministic logic first',
+            text: 'Explicit, auditable calculations before black boxes; AI is applied only where it brings measurable value.',
+          },
+          {
+            label: '03 · Instrumental UI',
+            text: 'Instant load times, WCAG AA/AAA contrast, and restrained interfaces designed for daily use rather than marketing screenshots.',
+          },
+        ],
       },
     },
-    servicesSection: {
-      kicker: 'B2B SERVICES',
-      title: 'Power BI at scale and custom apps that replace manual workflows',
+    founderBand: {
+      kicker: 'BEHIND DATASAPIENS',
+      title: 'A studio led by the person who designs and ships the code.',
+      body:
+        'I am Nicolás Abarca, founder of Datasapiens SpA. I build independent software and data-driven solutions because too many everyday tools fail in two ways: they obscure how numbers are calculated, or they trade away user privacy. Datasapiens exists to build the opposite.',
+      ctaPrimary: 'Read about the studio',
+      ctaSecondary: 'Start a conversation',
+      facts: [
+        { label: 'Founder', value: 'Nicolás Abarca' },
+        { label: 'Base', value: 'Santiago, Chile' },
+        { label: 'Focus', value: 'Data products & systems' },
+      ],
+    },
+    solutionsPage: {
+      kicker: 'DATA-DRIVEN SOLUTIONS',
+      title: 'Three focus areas, one engineering standard',
       lead:
-        'Two focused service lines for teams across Chile and Latin America: concrete deliverables, maintainable code, and full handover with no vendor lock-in.',
-      viewAll: 'Explore services',
-      items: [
+        'Every Datasapiens product and engagement shares three rules: verifiable data, Privacy by Design, and maintainable architecture.',
+      verticals: [
         {
-          tag: 'POWER BI AT SCALE',
-          title: 'Power BI development & semantic architecture',
-          body: 'Fast, maintainable semantic models that eliminate cloned files and sluggish dashboards. Covers DirectQuery-to-Import migration, multi-country or unit RLS, Git versioning via TMDL, and clean executive templates.',
-          deliverables: [
-            'Centralized Import-mode semantic model and clean DAX',
-            'Multi-unit or multi-country Row-Level Security (RLS) on a single model',
-            'Git version control with TMDL, gateways, and automated refreshes',
-            'Corporate report template and lightweight publishing standards',
+          id: 'dakra',
+          badge: 'Live · Health & performance',
+          title: 'Dakra — Hybrid training & progression analytics',
+          summary:
+            'Our flagship live product (dakra.app). Combines kettlebell strength, calisthenics, circuits, and cardio conditioning inside a fast offline-first PWA.',
+          howBuilt: [
+            'Deterministic weekly muscle-volume engine and overload visibility.',
+            'Instant local persistence with optional sync and open data export.',
+            'High-contrast instrumental UI (Alabaster / Matte Carbon + technical Mint) built for real gym sessions.',
           ],
+          ctaLabel: 'Visit dakra.app',
+          ctaHref: 'https://dakra.app',
+          external: true,
         },
         {
-          tag: 'APPS & AUTOMATION',
-          title: 'Internal apps and workflow automation',
-          body: 'Digitizing operational processes that currently live in email threads and scattered spreadsheets. We build lightweight web apps and Power Platform solutions that are auditable, fast, and easy to maintain.',
-          deliverables: [
-            'Internal apps for requests, approvals, compliance controls, and evidence',
-            'Automated data consolidation, scheduled feeds, and operational alerts',
-            'Custom web / PWA tools without bloated dependencies',
-            'Clear operational handoff and full source ownership',
+          id: 'finance',
+          badge: 'Lab · Personal finance',
+          title: 'Financial analytics & net-worth clarity',
+          summary:
+            'Personal transaction consolidation, asset tracking, and savings-rate projections built for monthly clarity without exposing financial history to ad trackers.',
+          howBuilt: [
+            'Multi-account normalization into a single repeatable data model.',
+            'Transparent projection formulas separating operating cash flow from long-term assets.',
+            'User-controlled backups with zero lock-in to closed platforms.',
           ],
+          ctaLabel: 'Inquire about this vertical',
+          ctaHref: '/en/contact/',
+          external: false,
+        },
+        {
+          id: 'systems',
+          badge: 'Studio · Custom systems & products',
+          title: 'Decision systems, automation & custom data products',
+          summary:
+            'We design web utilities, interactive dashboards, and lightweight pipelines that turn messy data into dependable tools for individuals and teams.',
+          howBuilt: [
+            'Fast static + Edge Worker web architectures with near-zero operational overhead.',
+            'Automated ingestion and synthesis workflows with explicit quality checks.',
+            'Complete source code handover with zero black-box vendor lock-in.',
+          ],
+          ctaLabel: 'Discuss a project',
+          ctaHref: '/en/contact/',
+          external: false,
         },
       ],
     },
-    principlesSection: {
-      kicker: 'ENGINEERING PRINCIPLES',
-      title: 'How we build software and data systems',
-      viewAll: 'Read full principles',
-      items: [
-        {
-          title: 'Privacy by design',
-          body: 'We minimize data collection from the initial schema. No ad-tracking cookies, no profile selling, and clear user data export.',
-        },
-        {
-          title: 'Maintainable software',
-          body: 'We favor web standards, clean SQL, Git version control, and incremental releases over bloated stacks.',
-        },
-        {
-          title: 'Verifiable data',
-          body: 'Every metric, master table, and report has an accountable owner, explicit business rules, and lineage back to its source.',
-        },
-      ],
-    },
-    productsPage: {
-      kicker: 'PORTFOLIO',
-      title: 'Datasapiens products',
+    studioPage: {
+      kicker: 'STUDIO & FOUNDER',
+      title: 'Why Datasapiens exists',
       lead:
-        'Datasapiens operates as the parent studio and engineering mark behind independent health, training, and personal analytics software.',
-      dakraDetailTitle: 'Dakra by Datasapiens',
-      dakraHighlights: [
-        'Fast logging for strength sessions, sets, loads, and long-term progression analytics.',
-        'Offline-first architecture: data works locally with user-controlled backup and export.',
-        'Focused, ad-free interface designed for real gym use without unnecessary friction.',
-        'Backed by the engineering, privacy, and legal standards of Datasapiens SpA.',
-      ],
-      dakraNote:
-        'Dakra is an independent product built and operated by Datasapiens SpA. Each studio product keeps its own functional accent while sharing one engineering and privacy foundation.',
-    },
-    servicesPage: {
-      kicker: 'B2B SERVICES',
-      title: 'Power BI at scale & custom automation',
-      lead:
-        'We help teams build Power BI architectures that stay fast as usage grows, and internal apps that replace fragile Excel and email workflows.',
-      howTitle: 'How we work',
-      howSteps: [
-        {
-          step: '01',
-          title: 'Clear scope',
-          body: 'We review your current reports, sources, or manual workflows and agree on concrete deliverables in days rather than months.',
-        },
-        {
-          step: '02',
-          title: 'Production build',
-          body: 'We build on Power BI, Power Platform, or modern web standards, shipping clean models, versioned code, and real testing.',
-        },
-        {
-          step: '03',
-          title: 'Full handover',
-          body: 'Repositories, templates, and operating standards stay with your team so you can maintain and extend the solution independently.',
-        },
-      ],
-      ctaTitle: 'Need to scale Power BI or automate a workflow?',
-      ctaBody: 'Share your context and we will evaluate a concrete, scoped engagement.',
-      ctaButton: 'Go to contact',
-    },
-    principlesPage: {
-      kicker: 'ENGINEERING BAR',
-      title: 'Datasapiens principles',
-      lead:
-        'The engineering and product standards we apply across both our own software products and B2B engagements.',
+        'Datasapiens SpA is an independent studio founded by Nicolás Abarca in Chile to build products and systems where data serves the user, not the other way around.',
       sections: [
         {
-          title: '1. Clarity and evidence over hype',
-          body: 'We skip inflated claims and disconnected demos. Every design starts from an operational problem, states its limits plainly, and is validated against real data.',
+          title: 'The starting point',
+          body: 'Across health, personal finance, and productivity software, the same flaws keep repeating: cluttered interfaces, opaque metrics, and business models built on harvesting user profiles. Datasapiens is a practical alternative—clean, deterministic, and verifiably private tools.',
         },
         {
-          title: '2. Privacy by design as a baseline',
-          body: 'We collect only the attributes strictly needed. In our products we prioritize local operation and user control; in B2B systems we enforce column allowlists, surrogate keys, and least-privilege access.',
+          title: 'Founder-led execution',
+          body: 'There are no sales layers separated from engineering here. Nicolás Abarca designs the data models, architecture, and user interface behind every release—from Dakra to personal finance engines and custom decision systems—keeping one consistent craft bar across the portfolio.',
         },
         {
-          title: '3. Operational simplicity, no black boxes',
-          body: 'A good architecture is one your team can understand, audit, and maintain six months later. We favor open standards, clean code, and short documentation people actually read.',
-        },
-        {
-          title: '4. Pragmatic iteration',
-          body: 'We prefer shipping a scoped, measurable first version over spending a year designing a theoretical system that never reaches users.',
+          title: 'Non-negotiable standards',
+          bullets: [
+            'Privacy by Design: collecting less data means lower risk and higher trust.',
+            'Clear logic & evidence: every metric explains how it is computed and where its limits are.',
+            'Performance as respect: fast, accessible web apps that stay usable even on weak connections.',
+            'Technical independence: open formats, readable code, and lock-in-free exports.',
+          ],
         },
       ],
     },
     contactPage: {
-      kicker: 'COMMERCIAL CONTACT',
-      title: 'Get in touch about a product or project',
+      kicker: 'CONTACT',
+      title: 'Talk about a product, partnership, or data project',
       lead:
-        'Reach out regarding Dakra, Power BI at scale, custom apps and automation, or privacy inquiries for Datasapiens SpA.',
+        'Whether you want to share feedback on Dakra, explore a data-driven build, or reach Datasapiens SpA on privacy or legal matters, prepare your inquiry below.',
       form: {
-        topicLabel: 'Inquiry topic',
+        topicLabel: 'Topic',
         topics: [
-          { value: 'powerbi', label: 'B2B Services — Power BI development at scale' },
-          { value: 'apps', label: 'B2B Services — Custom apps & automation' },
-          { value: 'product', label: 'Products — Dakra or software partnerships' },
-          { value: 'privacy', label: 'Privacy, personal data, or legal matters' },
+          { value: 'solution', label: 'Data-driven project or custom solution' },
+          { value: 'dakra', label: 'Dakra — product feedback or partnership' },
+          { value: 'collab', label: 'Studio / founder collaboration' },
+          { value: 'privacy', label: 'Privacy or legal matters (Datasapiens SpA)' },
         ],
         nameLabel: 'Name',
-        namePlaceholder: 'Your full name',
-        orgLabel: 'Organization (optional)',
-        orgPlaceholder: 'Company or team',
+        namePlaceholder: 'Your name',
+        orgLabel: 'Organization or project (optional)',
+        orgPlaceholder: 'Company, team, or project',
         emailLabel: 'Email address',
-        emailPlaceholder: 'name@company.com',
-        messageLabel: 'Brief context',
-        messagePlaceholder: 'Tell us the problem you want to solve, your current stack, and target timeline.',
-        submitBtn: 'Prepare inquiry',
-        copyBtn: 'Copy summary to send',
-        copiedMsg: 'Summary copied. You can paste it into your preferred channel when coordinating a call.',
+        emailPlaceholder: 'name@domain.com',
+        messageLabel: 'Context',
+        messagePlaceholder: 'Tell us what you are building or what data problem you want to solve.',
+        submitBtn: 'Prepare message',
+        copyBtn: 'Copy message',
+        copiedMsg: 'Message copied to clipboard.',
         channelNote:
-          'Operational note: this site is 100 % static and does not send form inputs to third-party trackers. It generates a clean local summary ready to copy while direct corporate inbox routing for Datasapiens SpA is connected.',
+          'This site runs statically without sending your inputs to third-party trackers. Direct corporate inbox delivery via Cloudflare Workers + Turnstile will activate upon moving to the custom Datasapiens domain.',
       },
     },
     privacyPage: {
       kicker: 'LEGAL DOCUMENT · DATASAPIENS SPA',
       title: 'Privacy policy',
       summary:
-        'Executive summary: this institutional website of Datasapiens SpA uses zero advertising or tracking cookies, never sells personal data, and measures aggregate traffic solely via cookie-free Cloudflare Web Analytics.',
+        'Executive summary: this Datasapiens SpA website sets zero advertising or tracking cookies, never sells personal data, and measures aggregate traffic exclusively via cookie-free Cloudflare Web Analytics.',
       updatedLabel: 'Last updated',
     },
     termsPage: {
       kicker: 'LEGAL DOCUMENT · DATASAPIENS SPA',
       title: 'Terms of service',
       summary:
-        'Executive summary: this website provides institutional and commercial information about Datasapiens SpA and its portfolio. B2B engagements and studio apps (such as Dakra) are governed by their respective agreements and terms.',
+        'Executive summary: this website presents the studio, portfolio, and solutions of Datasapiens SpA. Individual products (such as Dakra at dakra.app) and specific engagements are governed by their dedicated terms.',
       updatedLabel: 'Last updated',
     },
     footer: {
-      legal: 'Datasapiens SpA · Independent software studio & data engineering.',
-      products: 'Products',
-      services: 'Services',
+      legal: 'Datasapiens SpA · Founded by Nicolás Abarca.',
+      solutions: 'Solutions',
+      studio: 'Studio',
       privacy: 'Privacy',
       terms: 'Terms',
       contact: 'Contact',

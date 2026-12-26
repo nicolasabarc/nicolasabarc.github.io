@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
+const siteUrl = process.env.SITE_URL || 'https://nicolasabarc.github.io';
+
 export default defineConfig({
-  site: 'https://nicolasabarc.github.io',
+  site: siteUrl,
   output: 'static',
   trailingSlash: 'always',
   i18n: {
@@ -24,12 +26,4 @@ export default defineConfig({
       },
     }),
   ],
-  markdown: {
-    shikiConfig: {
-      themes: {
-        light: 'github-light',
-        dark: 'github-dark-dimmed',
-      },
-    },
-  },
 });

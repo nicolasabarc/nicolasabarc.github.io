@@ -10,6 +10,9 @@ const BANNED_PATTERNS = [
   { name: 'privacy:gmail', regex: /nicolasabarc@gmail/i },
   { name: 'privacy:commune', regex: /ñuñoa/i },
 
+  // Zero day-job corporate stack leakage into Datasapiens studio copy
+  { name: 'scope:day-job', regex: /\b(Power BI|TMDL|Databricks|DirectQuery|Unity Catalog)\b/i },
+
   // English AI clichés
   { name: 'slop:en-cliche', regex: /\b(delve|pivotal|landscape|leverage|seamless|robust|game-changer|testament|tapestry)\b/i },
   { name: 'slop:en-phrase', regex: /(it's important to note|in conclusion|i hope this helps|rarely a lack of)/i },
@@ -50,4 +53,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`Content audit PASSED (${files.length} files checked, 0 slop/privacy issues).`);
+console.log(`Content audit PASSED (${files.length} files checked, 0 slop/privacy/scope issues).`);

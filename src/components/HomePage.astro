@@ -13,110 +13,253 @@ const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
 ---
 
 <BaseLayout lang={lang} canonicalPath={routes.home} alternateUrl={altRoutes.home} currentSection="home">
+  <!-- Asymmetric Hero + Interactive Studio Console -->
   <section class="section-hero">
-    <div class="container">
-      <p class="kicker">{t.hero.kicker}</p>
-      <h1 class="display-lg" style="max-width: 24ch;">{t.hero.title}</h1>
-      <p class="lead">{t.hero.lead}</p>
-      <div class="actions">
-        <a class="btn btn-primary" href={routes.products}>{t.hero.ctaPrimary}</a>
-        <a class="btn btn-secondary" href={routes.services}>{t.hero.ctaSecondary}</a>
+    <div class="container hero-grid">
+      <div>
+        <p class="kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>{t.hero.kicker}</span>
+        </p>
+        <h1 class="display-xl">{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={routes.solutions}>{t.hero.ctaPrimary}</a>
+          <a class="btn btn-secondary" href={routes.studio}>{t.hero.ctaSecondary}</a>
+        </div>
+      </div>
+
+      <div class="studio-console" id="studio-console">
+        <div class="console-header">
+          <span class="mono-meta" style="font-size: 0.72rem; letter-spacing: 0.06em;">{t.console.label}</span>
+          <div class="console-tabs" role="tablist" aria-label={t.console.label}>
+            {t.console.tabs.map((tab, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class="console-tab"
+                id={`tab-${tab.id}`}
+                aria-controls={`panel-${tab.id}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-tab-target={tab.id}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {t.console.tabs.map((tab, idx) => (
+          <div
+            class="console-panel"
+            role="tabpanel"
+            id={`panel-${tab.id}`}
+            aria-labelledby={`tab-${tab.id}`}
+            hidden={idx !== 0}
+          >
+            <div class="card-meta" style="margin-block-end: var(--space-md);">
+              <span class={tab.id === 'health' ? 'badge badge-dakra' : tab.id === 'finance' ? 'badge badge-signal' : 'badge'}>
+                <span class={tab.id === 'health' ? 'dot dot-dakra' : tab.id === 'finance' ? 'dot dot-amber' : 'dot dot-cobalt'} aria-hidden="true"></span>
+                {tab.badge}
+              </span>
+            </div>
+            <h2 class="heading-md">{tab.title}</h2>
+            <p class="body-sm" style="margin-block-end: var(--space-lg);">{tab.summary}</p>
+            <div class="metric-strip">
+              {tab.metrics.map((m) => (
+                <div class="metric-box">
+                  <span class="metric-label">{m.label}</span>
+                  <span class="metric-value">{m.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
+  <!-- Architectural Bento Showcase -->
   <section class="section">
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="kicker">{t.productsSection.kicker}</p>
-          <h2 class="heading-lg" style="margin-bottom: 0;">{t.productsSection.title}</h2>
+          <p class="kicker">{t.bento.kicker}</p>
+          <h2 class="heading-lg" style="margin-block-end: 0;">{t.bento.title}</h2>
         </div>
-        <a class="mono-meta" href={routes.products}>{t.productsSection.viewAll} →</a>
+        <a class="mono-meta" href={routes.solutions}>{t.bento.viewAll} →</a>
       </div>
 
-      <div class="grid-2">
-        <article class="card product-card-dakra">
-          <div class="card-meta">
-            <span class="product-dot product-dot-dakra" aria-hidden="true"></span>
-            <span class="badge badge-live">{t.productsSection.dakra.status}</span>
-          </div>
-          <h3 class="heading-md" style="margin-bottom: 2px;">
-            {t.productsSection.dakra.name}{' '}
-            <span class="mono-meta" style="font-weight: 400;">{t.productsSection.dakra.byline}</span>
-          </h3>
-          <p class="lead" style="font-size: 14px; margin-top: var(--space-sm);">
-            {t.productsSection.dakra.summary}
-          </p>
-          <div class="tag-row">
-            {t.productsSection.dakra.tags.map((tag) => (
-              <span class="tech-tag">{tag}</span>
-            ))}
-          </div>
-          <div class="actions" style="margin-top: var(--space-lg);">
-            <a class="btn btn-primary" href={SITE.dakraUrl} target="_blank" rel="noopener noreferrer">
-              {t.productsSection.dakra.cta}
-            </a>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-meta">
-            <span class="badge badge-beta">{t.productsSection.lab.status}</span>
-          </div>
-          <h3 class="heading-md">{t.productsSection.lab.name}</h3>
-          <p class="lead" style="font-size: 14px;">{t.productsSection.lab.summary}</p>
-          <div class="actions" style="margin-top: var(--space-lg);">
-            <a class="btn btn-secondary" href={routes.contact}>{t.productsSection.lab.cta}</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-bordered">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="kicker">{t.servicesSection.kicker}</p>
-          <h2 class="heading-lg" style="margin-bottom: var(--space-sm);">{t.servicesSection.title}</h2>
-          <p class="lead" style="font-size: 15px;">{t.servicesSection.lead}</p>
-        </div>
-        <a class="mono-meta" href={routes.services}>{t.servicesSection.viewAll} →</a>
-      </div>
-
-      <div class="grid-2">
-        {t.servicesSection.items.map((svc) => (
-          <article class="card">
-            <div class="card-meta">
-              <span class="badge">{svc.tag}</span>
+      <div class="bento-grid">
+        <!-- 8 cols: Dakra flagship product with visual weekly stimulus preview -->
+        <article class="card card-lg card-dakra bento-cell bento-span-8">
+          <div class="dakra-split">
+            <div>
+              <div class="card-meta">
+                <span class="badge badge-dakra">
+                  <span class="dot dot-dakra" aria-hidden="true"></span>
+                  {t.bento.dakra.status}
+                </span>
+                <span class="mono-meta">dakra.app</span>
+              </div>
+              <h3 class="heading-lg">{t.bento.dakra.title}</h3>
+              <p class="body-sm" style="margin-block-end: var(--space-lg);">{t.bento.dakra.body}</p>
+              <div class="tag-row" style="margin-block-end: var(--space-lg);">
+                {t.bento.dakra.tags.map((tag) => (
+                  <span class="tech-tag">{tag}</span>
+                ))}
+              </div>
+              <a class="btn btn-primary" href={SITE.dakraUrl} target="_blank" rel="noopener noreferrer">
+                {t.bento.dakra.cta}
+              </a>
             </div>
-            <h3 class="heading-md">{svc.title}</h3>
-            <p class="lead" style="font-size: 14px;">{svc.body}</p>
-          </article>
-        ))}
+
+            <div class="preview-frame" aria-label={t.bento.dakra.previewTitle}>
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                <span class="mono-meta" style="font-size: 0.72rem; color: var(--color-text); font-weight: 600;">
+                  {t.bento.dakra.previewTitle}
+                </span>
+                <span class="dot dot-dakra" aria-hidden="true"></span>
+              </div>
+              {t.bento.dakra.bars.map((row) => (
+                <div class="preview-bar-row">
+                  <span style="color: var(--color-text);">{row.name}</span>
+                  <div class="bar-track">
+                    <div class="bar-fill bar-fill-dakra" style={`width: ${row.pct}%;`}></div>
+                  </div>
+                  <span style="text-align: end; color: var(--color-text-muted);">{row.val}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 cols: Personal Finance Analytics -->
+        <article class="card card-lg bento-cell bento-span-4">
+          <div>
+            <div class="card-meta">
+              <span class="badge badge-signal">
+                <span class="dot dot-amber" aria-hidden="true"></span>
+                {t.bento.finance.status}
+              </span>
+            </div>
+            <h3 class="heading-md">{t.bento.finance.title}</h3>
+            <p class="body-sm">{t.bento.finance.body}</p>
+          </div>
+
+          <div class="preview-frame" aria-label={t.bento.finance.previewTitle}>
+            <span class="mono-meta" style="font-size: 0.72rem; color: var(--color-text); font-weight: 600;">
+              {t.bento.finance.previewTitle}
+            </span>
+            <div class="spark-bars" aria-hidden="true">
+              {t.bento.finance.bars.map((b) => (
+                <div class="spark-col">
+                  <div
+                    class={b.accent ? 'spark-bar spark-bar-accent' : 'spark-bar'}
+                    style={`height: ${b.h}%;`}
+                  ></div>
+                  <span class="spark-lbl">{b.lbl}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 cols: Decision Systems & Automation -->
+        <article class="card card-lg bento-cell bento-span-5">
+          <div>
+            <div class="card-meta">
+              <span class="badge">
+                <span class="dot dot-cobalt" aria-hidden="true"></span>
+                {t.bento.systems.status}
+              </span>
+            </div>
+            <h3 class="heading-md">{t.bento.systems.title}</h3>
+            <p class="body-sm">{t.bento.systems.body}</p>
+          </div>
+
+          <div class="preview-frame">
+            <div class="flow-strip">
+              {t.bento.systems.nodes.map((node) => (
+                <div class="flow-node">{node}</div>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 cols: How We Build (Engineering Craft) -->
+        <article class="card card-lg bento-cell bento-span-7">
+          <div>
+            <div class="card-meta">
+              <span class="badge">{t.bento.craft.status}</span>
+            </div>
+            <h3 class="heading-md" style="margin-block-end: var(--space-lg);">{t.bento.craft.title}</h3>
+            <div class="stack-md">
+              {t.bento.craft.items.map((item) => (
+                <div style="border-inline-start: 2px solid var(--color-border-strong); padding-inline-start: var(--space-md);">
+                  <p class="mono-meta" style="margin: 0 0 0.25rem; color: var(--color-text); font-weight: 600;">
+                    {item.label}
+                  </p>
+                  <p class="body-sm">{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
+  <!-- Founder-Led Band -->
   <section class="section section-bordered">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <p class="kicker">{t.principlesSection.kicker}</p>
-          <h2 class="heading-lg" style="margin-bottom: 0;">{t.principlesSection.title}</h2>
+    <div class="container founder-grid">
+      <div>
+        <p class="kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>{t.founderBand.kicker}</span>
+        </p>
+        <h2 class="display-lg">{t.founderBand.title}</h2>
+        <p class="lead">{t.founderBand.body}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={routes.studio}>{t.founderBand.ctaPrimary}</a>
+          <a class="btn btn-secondary" href={routes.contact}>{t.founderBand.ctaSecondary}</a>
         </div>
-        <a class="mono-meta" href={routes.principles}>{t.principlesSection.viewAll} →</a>
       </div>
 
-      <div class="grid-3">
-        {t.principlesSection.items.map((item) => (
-          <article class="card">
-            <h3 class="heading-md">{item.title}</h3>
-            <p class="lead" style="font-size: 14px;">{item.body}</p>
-          </article>
-        ))}
+      <div class="card">
+        <div class="stack-md">
+          {t.founderBand.facts.map((fact) => (
+            <div style="padding-block-end: var(--space-md); border-block-end: 1px solid var(--color-border);">
+              <span class="metric-label">{fact.label}</span>
+              <span class="heading-md" style="margin: 0;">{fact.value}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
+
+  <script>
+    const consoleRoot = document.getElementById('studio-console');
+    if (consoleRoot) {
+      const tabs = Array.from(consoleRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panels = Array.from(consoleRoot.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+
+      const activate = (id: string) => {
+        for (const tab of tabs) {
+          const active = tab.dataset.tabTarget === id;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+        for (const panel of panels) {
+          panel.hidden = panel.id !== `panel-${id}`;
+        }
+      };
+
+      for (const tab of tabs) {
+        tab.addEventListener('click', () => {
+          if (tab.dataset.tabTarget) activate(tab.dataset.tabTarget);
+        });
+      }
+    }
+  </script>
 </BaseLayout>

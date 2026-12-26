@@ -1,4 +1,6 @@
 ---
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
 import '../styles/main.css';
 import { ROUTES, SITE, UI, type Lang } from '../i18n/ui';
 
@@ -9,7 +11,7 @@ interface Props {
   alternateUrl: string;
   canonicalPath: string;
   jsonLd?: Record<string, unknown>;
-  currentSection?: 'home' | 'products' | 'services' | 'principles' | 'privacy' | 'terms' | 'contact';
+  currentSection?: 'home' | 'solutions' | 'studio' | 'privacy' | 'terms' | 'contact';
 }
 
 const {
@@ -29,8 +31,9 @@ const otherLang: Lang = lang === 'es' ? 'en' : 'es';
 const pageTitle = title ? `${title} · ${SITE.brand}` : t.siteTitle;
 const pageDescription = description ?? t.siteDescription;
 
-const canonicalUrl = new URL(canonicalPath, SITE.url).toString();
-const alternateAbsUrl = new URL(alternateUrl, SITE.url).toString();
+const siteBase = Astro.site?.toString() ?? SITE.url;
+const canonicalUrl = new URL(canonicalPath, siteBase).toString();
+const alternateAbsUrl = new URL(alternateUrl, siteBase).toString();
 const esUrl = lang === 'es' ? canonicalUrl : alternateAbsUrl;
 const enUrl = lang === 'en' ? canonicalUrl : alternateAbsUrl;
 
@@ -39,8 +42,12 @@ const defaultOrgJsonLd = {
   '@type': 'Organization',
   name: SITE.brand,
   legalName: SITE.legalName,
-  url: SITE.url,
-  logo: new URL('/datasapiens-mark.svg', SITE.url).toString(),
+  url: siteBase,
+  logo: new URL('/datasapiens-mark-exact.svg', siteBase).toString(),
+  founder: {
+    '@type': 'Person',
+    name: SITE.founder,
+  },
   description: t.siteDescription,
 };
 
@@ -102,7 +109,20 @@ const cfAnalyticsToken =
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand-lockup" href={routes.home} aria-label={SITE.brand}>
-          <img src="/datasapiens-mark.svg" alt="" width="28" height="28" class="brand-mark" />
+          <img
+            src="/datasapiens-mark-exact.svg"
+            alt=""
+            width="28"
+            height="30"
+            class="brand-mark brand-mark-light"
+          />
+          <img
+            src="/datasapiens-mark-exact-dark.svg"
+            alt=""
+            width="28"
+            height="30"
+            class="brand-mark brand-mark-dark"
+          />
           <span class="brand-wordmark">{SITE.wordmark}</span>
         </a>
 
@@ -110,24 +130,17 @@ const cfAnalyticsToken =
           <nav class="main-nav" aria-label={lang === 'es' ? 'Navegación principal' : 'Primary navigation'}>
             <a
               class="nav-link"
-              href={routes.products}
-              aria-current={currentSection === 'products' ? 'page' : undefined}
+              href={routes.solutions}
+              aria-current={currentSection === 'solutions' ? 'page' : undefined}
             >
-              {t.nav.products}
+              {t.nav.solutions}
             </a>
             <a
               class="nav-link"
-              href={routes.services}
-              aria-current={currentSection === 'services' ? 'page' : undefined}
+              href={routes.studio}
+              aria-current={currentSection === 'studio' ? 'page' : undefined}
             >
-              {t.nav.services}
-            </a>
-            <a
-              class="nav-link"
-              href={routes.principles}
-              aria-current={currentSection === 'principles' ? 'page' : undefined}
-            >
-              {t.nav.principles}
+              {t.nav.studio}
             </a>
             <a
               class="nav-link"
@@ -196,8 +209,9 @@ const cfAnalyticsToken =
       <div class="container footer-inner">
         <span>© {new Date().getUTCFullYear()} {t.footer.legal}</span>
         <div class="footer-links">
-          <a href={routes.products}>{t.footer.products}</a>
-          <a href={routes.services}>{t.footer.services}</a>
+          <a href={routes.solutions}>{t.footer.solutions}</a>
+          <a href={routes.studio}>{t.footer.studio}</a>
+          <a href={SITE.dakraUrl} target="_blank" rel="noopener noreferrer">dakra.app</a>
           <a href={routes.privacy}>{t.footer.privacy}</a>
           <a href={routes.terms}>{t.footer.terms}</a>
           <a href={routes.contact}>{t.footer.contact}</a>

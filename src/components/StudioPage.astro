@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ROUTES, UI, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const routes = ROUTES[lang];
+const altRoutes = ROUTES[lang === 'es' ? 'en' : 'es'];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.studioPage.title}
+  description={t.studioPage.lead}
+  canonicalPath={routes.studio}
+  alternateUrl={altRoutes.studio}
+  currentSection="studio"
+>
+  <section class="section">
+    <div class="container-reading">
+      <p class="kicker">
+        <span class="kicker-dot" aria-hidden="true"></span>
+        <span>{t.studioPage.kicker}</span>
+      </p>
+      <h1 class="display-lg">{t.studioPage.title}</h1>
+      <p class="lead" style="margin-block-end: var(--space-2xl);">{t.studioPage.lead}</p>
+
+      <div class="prose">
+        {t.studioPage.sections.map((sec) => (
+          <>
+            <h2>{sec.title}</h2>
+            {'body' in sec && sec.body && <p>{sec.body}</p>}
+            {'bullets' in sec && sec.bullets && (
+              <ul>
+                {sec.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            )}
+          </>
+        ))}
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href={routes.solutions}>{t.hero.ctaPrimary}</a>
+        <a class="btn btn-secondary" href={routes.contact}>{t.nav.contact}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
