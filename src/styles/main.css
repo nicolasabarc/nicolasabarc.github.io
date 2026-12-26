@@ -813,9 +813,10 @@ a:hover {
 
 .console-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-sm) var(--space-md);
   padding-block-end: var(--space-md);
   border-block-end: 1px solid var(--color-border);
 }
@@ -881,9 +882,10 @@ a:hover {
 .metric-value {
   display: block;
   font-family: var(--font-mono);
-  font-size: 1.05rem;
+  font-size: 0.875rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
   color: var(--color-text);
 }
 
@@ -900,12 +902,16 @@ a:hover {
 
 .preview-bar-row {
   display: grid;
-  grid-template-columns: 6.5rem 1fr 2.75rem;
+  grid-template-columns: 5.75rem 1fr 3.75rem;
   align-items: center;
   gap: var(--space-sm);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
+}
+
+.preview-bar-row > span:last-child {
+  white-space: nowrap;
 }
 
 .bar-track {

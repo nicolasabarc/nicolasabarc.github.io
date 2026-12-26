@@ -89,7 +89,7 @@ export const UI = {
           summary:
             'Consolidación de ingresos, gastos, inversiones y escenarios futuros en interfaces limpias sin ceder tus datos a terceros.',
           metrics: [
-            { label: 'Enfoque', value: 'Flujo + Patrimonio' },
+            { label: 'Enfoque', value: 'Flujo neto' },
             { label: 'Cálculo', value: 'Reglas claras' },
             { label: 'Privacidad', value: 'Cero venta' },
           ],
